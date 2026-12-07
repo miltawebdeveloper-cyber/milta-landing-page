@@ -57,14 +57,6 @@ export default function Hero({ ready }) {
 
   return (
     <section className="hero" id="top" ref={ref}>
-      <div className="hero__rules" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-
       <div className="container hero__layout">
         <div className="hero__main">
           <AnimatedHeading as="h1" className="hero__title" text={hero.title} trigger={ready} delay={0.35} stagger={0.05} />
@@ -91,6 +83,15 @@ export default function Hero({ ready }) {
         </div>
 
         <div className="hero__visual">
+          {/* Champagne halo with a fine gold ring, behind everything */}
+          <motion.span
+            className="hero__halo"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={ready ? { opacity: 1, scale: 1 } : undefined}
+            transition={{ duration: 1.6, delay: 0.3, ease: EASE }}
+          />
+
           {/* Outline arch offset behind the photo */}
           <motion.span
             className="hero__arch-line"

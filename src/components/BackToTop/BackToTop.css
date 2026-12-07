@@ -40,7 +40,7 @@
   stroke-linecap: round;
 }
 .to-top:hover .to-top__progress {
-  stroke: var(--lime);
+  stroke: var(--champagne);
 }
 .to-top__arrow {
   position: relative;

@@ -10,24 +10,6 @@
 .hero + .sheet {
   margin-top: clamp(28px, 5vw, 72px);
 }
-/* Ledger columns behind the hero */
-.hero__rules {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  width: min(100% - var(--gutter) * 2, var(--container));
-  margin-inline: auto;
-  pointer-events: none;
-}
-.hero__rules span {
-  border-left: 1px solid var(--line-soft);
-}
-.hero__rules span:first-child {
-  grid-column: 2;
-}
-
 .hero__layout {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -35,10 +17,10 @@
   gap: clamp(36px, 5vw, 80px);
 }
 .hero__title {
-  font-size: clamp(2.5rem, 4.7vw, 4.5rem);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.032em;
+  font-size: clamp(3rem, 5.6vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
 }
 .hero__title .anim-heading__line {
   text-wrap: balance;
@@ -81,7 +63,23 @@
   position: relative;
   overflow: hidden;
   margin: 0;
-  background: var(--green-100);
+  background: var(--champagne-50);
+}
+/* A soft champagne disc with a fine gold ring, set behind the arch */
+.hero__halo {
+  position: absolute;
+  z-index: -2;
+  top: 50%;
+  left: 54%;
+  width: 118%;
+  aspect-ratio: 1;
+  margin: -59% 0 0 -59%;
+  border-radius: 50%;
+  background: var(--champagne-50);
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 147, 79, 0.28),
+    0 0 0 28px rgba(247, 242, 230, 0.45);
+  pointer-events: none;
 }
 .hero__photo img {
   display: block;
@@ -97,7 +95,7 @@
   top: 0;
   right: 0;
   width: calc(100% - var(--inset-left) - 18px);
-  border: 1.5px solid rgba(44, 112, 27, 0.4);
+  border: 1.5px solid var(--gold);
 }
 
 /* Round inset photo with a slowly turning dashed ring */
@@ -121,11 +119,11 @@
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(44, 112, 27, 0.55);
+  border: 1.5px dashed var(--gold);
   animation: spin 40s linear infinite;
 }
 
-/* Savings card: solid lime, pinned over the photo's lower-left corner */
+/* Savings card: solid champagne, pinned over the photo's lower-left corner */
 .hero__save-wrap {
   position: absolute;
   z-index: 2;
@@ -136,10 +134,12 @@
 .hero__save {
   padding: 22px 24px 24px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(44, 112, 27, 0.18);
-  background: var(--lime);
+  border: 1px solid rgba(184, 147, 79, 0.45);
+  background: var(--champagne);
   color: var(--green-900);
-  box-shadow: 0 30px 50px -28px rgba(29, 85, 18, 0.55);
+  box-shadow:
+    inset 0 0 0 5px rgba(255, 255, 255, 0.35),
+    0 30px 50px -28px rgba(70, 52, 16, 0.5);
 }
 .hero__save-top {
   display: flex;
@@ -148,10 +148,10 @@
   gap: 12px;
 }
 .hero__save-before {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .hero__bars {
@@ -177,10 +177,10 @@
   display: block;
   margin-top: 8px;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3rem, 4.4vw, 4.1rem);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 5vw, 4.7rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .hero__save-after {
@@ -207,9 +207,9 @@
   white-space: nowrap;
 }
 .hero__hl-sep {
-  padding-inline: 0.35em;
+  padding-inline: 0.45em;
   font-weight: 700;
-  color: var(--green-600);
+  color: var(--gold);
 }
 
 /* Narrow desktops and tablets: photo column a little smaller */

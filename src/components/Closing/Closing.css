@@ -11,7 +11,7 @@
   overflow: hidden;
   padding-block: clamp(64px, 8vw, 120px) clamp(56px, 7vw, 104px);
   border-radius: var(--radius-xl);
-  background: var(--lime);
+  background: var(--champagne-100);
   color: var(--green-900);
 }
 .closing__inner {
@@ -40,12 +40,12 @@
   width: var(--s);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(44, 112, 27, 0.14);
+  border: 1.5px solid rgba(184, 147, 79, 0.3);
 }
 .closing__rings span:nth-child(1) {
   --s: 360px;
   border-style: dashed;
-  border-color: rgba(44, 112, 27, 0.3);
+  border-color: rgba(184, 147, 79, 0.5);
   animation: spin 70s linear infinite;
 }
 .closing__rings span:nth-child(2) {
@@ -60,7 +60,7 @@
   text-align: center;
   font-size: clamp(2.5rem, 5.6vw, 5rem);
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--green-900);
 }
 .closing__title .anim-heading__line {
@@ -93,7 +93,7 @@
   grid-column: 1 / -1;
 }
 .field label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -131,7 +131,7 @@
 .field textarea:focus {
   border-color: var(--green-800);
   background: #fff;
-  box-shadow: 0 0 0 4px var(--lime);
+  box-shadow: 0 0 0 4px var(--champagne);
 }
 
 /* Button sits at the end of the card, under the request field */

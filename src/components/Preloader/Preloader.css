@@ -4,7 +4,7 @@
   z-index: 500;
   display: grid;
   place-items: center;
-  background: #fff;
+  background: var(--bg);
   overflow: hidden;
 }
 .preloader__inner {
@@ -39,7 +39,7 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px dashed var(--green-200);
+  border: 1px dashed rgba(184, 147, 79, 0.45);
   animation: spin 40s linear infinite;
   pointer-events: none;
 }

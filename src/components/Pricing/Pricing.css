@@ -32,7 +32,7 @@
   grid-row: 1 / span 2;
   justify-content: space-between;
   gap: 48px;
-  background: var(--green-50);
+  background: var(--champagne-50);
 }
 
 .rate__head {
@@ -57,10 +57,12 @@
 }
 .rate--featured .rate__icon {
   background: var(--surface);
+  border-color: rgba(184, 147, 79, 0.45);
+  color: var(--gold-deep);
 }
 .rate__name {
-  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.01em;
   color: var(--green-900);
 }
 
@@ -77,7 +79,7 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-bottom: 22px;
-  border-bottom: 1px solid rgba(44, 112, 27, 0.2);
+  border-bottom: 1px solid rgba(184, 147, 79, 0.4);
 }
 .rate__figure {
   position: relative;
@@ -90,20 +92,20 @@
   bottom: 0.06em;
   height: 0.36em;
   border-radius: 4px;
-  background: var(--lime);
+  background: #e5d2a3;
   transform-origin: 0 50%;
 }
 .rate__figure strong {
   position: relative;
   font-family: var(--font-display);
-  font-size: clamp(4.6rem, 8.4vw, 7.4rem);
+  font-size: clamp(5.4rem, 9.6vw, 8.6rem);
   font-weight: 400;
   line-height: 0.88;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   color: var(--green-900);
 }
 .rate__unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.95rem;
   color: var(--muted);
 }
@@ -125,7 +127,7 @@
   padding: 0 12px 10px;
   border-bottom: 1.5px solid var(--text);
   text-align: left;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -142,7 +144,7 @@
   text-align: right;
 }
 .rate__table td:first-child {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-weight: 500;
   white-space: nowrap;
   color: var(--green-900);

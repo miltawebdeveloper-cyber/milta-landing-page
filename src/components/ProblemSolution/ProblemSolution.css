@@ -31,7 +31,7 @@
   border-bottom: 1px solid var(--line-strong);
 }
 .ps__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -154,7 +154,7 @@
   .ps__tag {
     display: block;
     margin-bottom: 6px;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -202,9 +202,9 @@
   border-radius: 12px;
   box-shadow:
     0 1px 2px rgba(20, 40, 12, 0.05),
-    7px 7px 0 -1px #fbfdf8,
+    7px 7px 0 -1px #fdfbf6,
     7px 7px 0 0 rgba(20, 36, 14, 0.13),
-    14px 14px 0 -1px #f6faf1,
+    14px 14px 0 -1px #f5f1e7,
     14px 14px 0 0 rgba(20, 36, 14, 0.08),
     0 44px 64px -44px rgba(20, 40, 12, 0.32);
 }
@@ -215,9 +215,9 @@
   .ps__ledger {
     box-shadow:
       0 1px 2px rgba(20, 40, 12, 0.05),
-      5px 5px 0 -1px #fbfdf8,
+      5px 5px 0 -1px #fdfbf6,
       5px 5px 0 0 rgba(20, 36, 14, 0.13),
-      10px 10px 0 -1px #f6faf1,
+      10px 10px 0 -1px #f5f1e7,
       10px 10px 0 0 rgba(20, 36, 14, 0.08);
   }
 }

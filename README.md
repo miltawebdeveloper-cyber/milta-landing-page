@@ -1,8 +1,9 @@
 # Milta Accounting Services — landing page
 
 A responsive landing page built with **React 19 + Vite**, animated with **Motion** and **Lenis**
-smooth scrolling. Light theme in flat greens from the Milta logo: no gradients anywhere, with
-hairline rules and mono labels like an accounting ledger.
+smooth scrolling. Light "Forest & Champagne" theme: the deep greens from the Milta logo on warm
+ivory, with champagne panels and fine gold rules and accents. No gradients anywhere, and no dark
+backgrounds.
 
 ## Run it
 
@@ -38,9 +39,9 @@ Every word on the site is in `src/data/content.js`, copied word for word from th
 Each section has its own look:
 
 1. **Hero**: headline, subheadline and button at left; at right a team photo in an arch frame
-   (revealed upward on load), a round bookkeeping inset photo, and the savings line on a lime card
+   (revealed upward on load), a round bookkeeping inset photo, and the savings line on a champagne card
    over the photo's corner (the figure counts up); the highlights line sits in a ruled strip
-   below, exactly as written (the dots are tinted green)
+   below, exactly as written (the dots are tinted gold); a soft champagne halo sits behind the photo
 2. **Video**: a viewfinder frame that tilts flat as it scrolls into view
 3. **Problem → Solution**: a ledger on a stack of paper sheets (the only section on the pale-green
    band); each problem is struck through and its solution entered in the shaded column
@@ -50,17 +51,17 @@ Each section has its own look:
    head three columns, each a dotted timeline, and the chosen column lifts out in white. On
    desktop all three show; on tablets and phones the tabs switch which column is shown
 6. **Pricing**: one rate sheet divided by hairlines. Bookkeeping, the service with a published
-   rate, has the tall pale-green panel on the left with $12 set large; Catch-Up and Payroll (with
+   rate, has the tall champagne panel on the left with $12 set large; Catch-Up and Payroll (with
    its rate table) stack on the right; the note sits under the sheet. On tablets and phones the
    three panels stack in one column
 7. **Why Work With Us**: an orbit around 8. **Data Security**. Data Security is a large round seal
-   in the middle (a turning ring of ticks, a lime band, a white disc with the shield drawn on),
+   in the middle (a turning ring of ticks, a champagne band, a white disc with the shield drawn on),
    and the four points sit two on each side, each joined to the seal by a fine line that turns
    solid green when pointed at, over faint rings that ripple out. On tablets the points sit in
    two columns above the seal; on phones in one column, with the seal as a rounded panel
 9. **FAQ**: an oversized title pinned at left, the questions at right; the open one sits on a
    soft green leaf
-10. **Closing section**: a lime panel with the headline centred over one wide form card with
+10. **Closing section**: a champagne panel with the headline centred over one wide form card with
     underlined fields (name, email and phone on one row, the request below); the video goes under
     the card once added
 11. **Footer**: logo and privacy policy link
@@ -71,7 +72,7 @@ its sentence is the link that opens the pop-up, and the price-value note sits on
 
 Across the whole site:
 
-- **Buttons**: on hover a lime fill sweeps across and the arrow slides out and back in; they press
+- **Buttons**: on hover a champagne fill sweeps across and the arrow slides out and back in; they press
   in slightly when clicked. The hero button gives a soft pulse to draw the eye (it stops on hover).
   The arrow is `src/components/ui/BtnArrow.jsx`.
 - **Cursor**: on computers with a mouse, a green dot with a trailing ring replaces the pointer. The
@@ -95,8 +96,11 @@ Across the whole site:
 
 ## Notes
 
-- Fonts load from Google Fonts in `index.html`: **Fraunces** for headings, **Geist** for text and
-  **Geist Mono** for numbers and labels.
+- Fonts load from Google Fonts in `index.html`: **Instrument Serif** for headings and large
+  figures, **Instrument Sans** for text, buttons and small capital labels.
+- Main colours (the `:root` variables in `src/styles/global.css`): logo greens, ivory background
+  `--bg` #f9f7f1, champagne `--champagne` #ecdfc2 (large panels use `--champagne-100` #f3ead7) and
+  gold `--gold` #b8934f for rules and accents.
 - If a visitor has "reduce motion" turned on, smooth scrolling and the custom cursor are off and
   animations are minimal.
 - Hero photos are from Unsplash under the Unsplash License (free for commercial use, no credit
