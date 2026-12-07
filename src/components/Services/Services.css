@@ -1,0 +1,164 @@
+/* 04 · Our Services: three flat-colour cards that pin and stack as the page scrolls */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5vh, 56px);
+}
+.stack__item {
+  position: sticky;
+  top: calc(104px + var(--i) * 26px);
+}
+.svc {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 80px);
+  min-height: clamp(320px, 42vh, 400px);
+  padding: clamp(28px, 4vw, 52px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  transform-origin: 50% 0;
+  box-shadow: 0 -10px 30px -22px rgba(20, 40, 12, 0.35);
+}
+.svc--1 {
+  background: var(--surface);
+}
+.svc--2 {
+  background: #e9f3e0;
+  border-color: rgba(44, 112, 27, 0.16);
+}
+.svc--3 {
+  background: var(--lime);
+  border-color: rgba(44, 112, 27, 0.2);
+}
+
+.svc__meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.svc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.svc__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--green-800);
+  color: #fff;
+}
+.svc__title {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--green-900);
+}
+
+.svc__list {
+  align-self: end;
+  border-top: 1px solid var(--line-strong);
+}
+.svc__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #2c3a27;
+}
+.svc__check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green-800);
+  color: var(--green-800);
+}
+
+.services__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(44px, 6vw, 72px);
+}
+
+@media (max-width: 860px) {
+  .svc {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: 0;
+  }
+  .svc__meta {
+    gap: 22px;
+  }
+  .svc__list li {
+    padding-block: 13px;
+    font-size: 0.97rem;
+  }
+  .stack__item {
+    top: calc(88px + var(--i) * 18px);
+  }
+}
+@media (max-width: 480px) {
+  .svc {
+    padding: 24px 20px 10px;
+  }
+  .svc__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+}
+/* Not enough height to pin a whole card: let them scroll normally */
+@media (max-height: 700px) {
+  .stack__item {
+    position: static;
+  }
+}
+
+/* Hover polish */
+.svc__icon {
+  transition:
+    transform 0.6s var(--ease),
+    background-color 0.4s var(--ease);
+}
+.svc__check {
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .svc:hover .svc__icon {
+    transform: rotate(-8deg) scale(1.08);
+    background: var(--green-900);
+  }
+  .svc__list li:hover .svc__check {
+    background: var(--green-800);
+    color: #fff;
+  }
+}
+
+/* ---------- Identity: folio cards with a hairline mat set inside the edge ---------- */
+.svc {
+  --mat: clamp(8px, 1vw, 12px);
+  position: relative;
+}
+.svc::after {
+  content: '';
+  position: absolute;
+  inset: var(--mat);
+  border: 1px solid rgba(44, 112, 27, 0.14);
+  border-radius: calc(var(--radius-xl) - var(--mat));
+  pointer-events: none;
+}
+.svc--3::after {
+  border-color: rgba(44, 112, 27, 0.24);
+}

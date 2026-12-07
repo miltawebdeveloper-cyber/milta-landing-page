@@ -1,0 +1,251 @@
+/*
+ * 05 · How It Works: one ruled board. On desktop the three tabs head three columns,
+ * each a dotted timeline; on tablets and phones the tabs switch the column shown.
+ */
+.how__board {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.how__tabs,
+.how__panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ---------- Tabs (column heads) ---------- */
+.how__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 22px clamp(22px, 2.6vw, 36px);
+  text-align: left;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.how__tab + .how__tab {
+  border-left: 1px solid var(--line);
+}
+.how__tab:not(.is-active):hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+/* The chosen tab and its column share one pale-green tint */
+.how__tab.is-active {
+  background: var(--green-50);
+  color: var(--green-900);
+}
+.how__tab:focus-visible {
+  outline-offset: -4px;
+}
+.how__tab-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--green-800);
+}
+.how__tab-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.how__tab.is-active .how__tab-icon {
+  border-color: var(--green-800);
+  background: var(--green-800);
+  color: #fff;
+}
+.how__tab-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Columns ---------- */
+.how-panel {
+  padding: clamp(30px, 3.4vw, 44px) clamp(22px, 2.6vw, 36px) clamp(34px, 4vw, 52px);
+  transition: background-color 0.4s var(--ease);
+}
+.how-panel + .how-panel {
+  border-left: 1px solid var(--line);
+}
+.how-panel.is-active {
+  background: var(--green-50);
+}
+
+/* ---------- Timeline (top to bottom) ---------- */
+.how-flow {
+  --node: 26px;
+}
+.how-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node) 1fr;
+  column-gap: 18px;
+  padding-bottom: 36px;
+}
+.how-step:last-child {
+  padding-bottom: 0;
+}
+.how-step__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: #fff;
+}
+/* A plain marker dot (no step numbers); it turns white once the node lights up green */
+.how-step__node::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+/* Connector down to the next step: dashed, filled in green as the steps light up */
+.how-step__link {
+  position: absolute;
+  top: calc(var(--node) + 6px);
+  bottom: 6px;
+  left: calc(var(--node) / 2 - 1px);
+  width: 2px;
+}
+.how-step__link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 2px dashed var(--line-strong);
+}
+.how-step__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--green-800);
+  transform-origin: 0 0;
+}
+.how-step__text {
+  padding-top: 0;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--text);
+}
+
+/* Tablets and phones: folder tabs that switch which column is shown */
+@media (max-width: 900px) {
+  .how__panels {
+    grid-template-columns: 1fr;
+  }
+  .how__tab {
+    background: var(--surface-2);
+  }
+  .how__tab:not(.is-active):hover {
+    background: var(--green-50);
+  }
+  .how__tab.is-active {
+    background: var(--surface);
+    border-bottom-color: transparent;
+  }
+  .how-panel {
+    padding: 34px clamp(20px, 5vw, 40px) 40px;
+  }
+  .how-panel + .how-panel {
+    border-left: 0;
+  }
+  .how-panel.is-active {
+    background: none;
+    animation: how-in 0.5s var(--ease);
+  }
+  .how-panel:not(.is-active) {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .how__tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-height: 0;
+    padding: 18px 8px 16px;
+    text-align: center;
+  }
+  .how__tab-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .how__tab-label {
+    font-size: 0.98rem;
+  }
+}
+
+@keyframes how-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Identity: a drafting table ----------
+   Dotted grid paper instead of the green band; the board is an open table ruled top and
+   bottom, and the chosen column lifts off the paper in white. */
+.how.sheet {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%232c701b' fill-opacity='.2'/%3E%3C/svg%3E");
+  background-size: 22px 22px;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.how .section-head {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+.how__board {
+  overflow: visible;
+  border: 0;
+  border-top: 1.5px solid var(--text);
+  border-bottom: 1.5px solid var(--text);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.how__tab {
+  background: none;
+}
+.how__tab:not(.is-active):hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+.how__tab.is-active,
+.how-panel.is-active {
+  background: var(--surface);
+}
+.how-panel.is-active {
+  box-shadow: 0 46px 60px -50px rgba(20, 40, 12, 0.4);
+}
+@media (max-width: 900px) {
+  .how__tab {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .how__tab.is-active {
+    background: var(--surface);
+  }
+}

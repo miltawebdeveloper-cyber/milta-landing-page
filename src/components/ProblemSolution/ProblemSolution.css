@@ -1,0 +1,223 @@
+/* 03 · Problem → Solution: a ruled ledger. Problems get struck out, fixes get entered. */
+.ps__ledger {
+  --ps-pad: clamp(24px, 3vw, 40px);
+  --ps-cols: minmax(0, 1fr) 72px minmax(0, 1.12fr);
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+/* The solution column is shaded like a highlighted ledger column */
+.ps__ledger::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc((100% - var(--ps-pad) - 72px) * 1.12 / 2.12);
+  background: var(--green-50);
+  border-left: 1px solid var(--green-200);
+}
+.ps__header,
+.ps__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ps-cols);
+  padding-left: var(--ps-pad);
+}
+.ps__header {
+  align-items: center;
+  height: 52px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.ps__label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ps__label--solution {
+  padding-left: 46px;
+  color: var(--green-800);
+}
+
+.ps__row {
+  align-items: start;
+  padding-block: clamp(22px, 2.6vw, 30px);
+}
+.ps__row + .ps__row {
+  border-top: 1px solid var(--line);
+}
+.ps__problem p,
+.ps__solution p {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+.ps__problem {
+  padding-right: 8px;
+  color: var(--muted);
+}
+/* The strike line fades in across every line of the problem once it scrolls in */
+.ps__strike {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.9s var(--ease) 0.15s;
+}
+.ps__row.is-in .ps__strike {
+  text-decoration-color: rgba(44, 112, 27, 0.5);
+}
+
+.ps__arrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 26px;
+  padding-right: 14px;
+  color: var(--green-800);
+}
+.ps__arrow-line {
+  position: absolute;
+  left: 10px;
+  right: 18px;
+  top: 50%;
+  height: 1.5px;
+  background: var(--green-800);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--ease) 0.3s;
+}
+.ps__arrow svg {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.4s var(--ease) 0.6s,
+    transform 0.5s var(--ease) 0.6s;
+}
+.ps__row.is-in .ps__arrow-line {
+  transform: scaleX(1);
+}
+.ps__row.is-in .ps__arrow svg {
+  opacity: 1;
+  transform: none;
+}
+
+.ps__solution {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-inline: 14px clamp(20px, 3vw, 36px);
+  color: var(--text);
+}
+.ps__check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--green-800);
+  color: #fff;
+}
+/* The per-row labels replace the column headings once the columns stack */
+.ps__tag {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .ps__ledger::before,
+  .ps__header {
+    display: none;
+  }
+  .ps__row {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .ps__row + .ps__row {
+    border-top: 1px solid var(--line-strong);
+  }
+  .ps__problem {
+    padding: 20px 20px 18px;
+  }
+  .ps__arrow {
+    display: none;
+  }
+  .ps__solution {
+    padding: 18px 20px 22px;
+    background: var(--green-50);
+    border-top: 1px dashed var(--green-300);
+  }
+  .ps__tag {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .ps__tag--solution {
+    color: var(--green-800);
+  }
+  .ps__problem p,
+  .ps__solution p {
+    font-size: 0.97rem;
+  }
+}
+
+/* Hover: a margin bar marks the row being read */
+.ps__row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--green-800);
+  transform: scaleY(0);
+  transition: transform 0.45s var(--ease);
+}
+.ps__check {
+  transition: transform 0.45s var(--ease);
+}
+@media (hover: hover) {
+  .ps__row:hover::after {
+    transform: scaleY(1);
+  }
+  .ps__row:hover .ps__check {
+    transform: scale(1.12);
+  }
+}
+
+/* ---------- Identity: a stack of ledger sheets ----------
+   Two offset sheets peek out behind the ledger, and the header is closed with an
+   accounting double rule. This is the only section on the pale-green band. */
+.ps__ledger {
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(20, 40, 12, 0.05),
+    7px 7px 0 -1px #fbfdf8,
+    7px 7px 0 0 rgba(20, 36, 14, 0.13),
+    14px 14px 0 -1px #f6faf1,
+    14px 14px 0 0 rgba(20, 36, 14, 0.08),
+    0 44px 64px -44px rgba(20, 40, 12, 0.32);
+}
+.ps__header {
+  border-bottom: 3px double rgba(44, 112, 27, 0.55);
+}
+@media (max-width: 640px) {
+  .ps__ledger {
+    box-shadow:
+      0 1px 2px rgba(20, 40, 12, 0.05),
+      5px 5px 0 -1px #fbfdf8,
+      5px 5px 0 0 rgba(20, 36, 14, 0.13),
+      10px 10px 0 -1px #f6faf1,
+      10px 10px 0 0 rgba(20, 36, 14, 0.08);
+  }
+}

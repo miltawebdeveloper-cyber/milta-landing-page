@@ -1,0 +1,424 @@
+/* ==========================================================================
+   Milta — design tokens & global styles
+   Flat colours from the MILTA logo (no gradients) and ledger-style hairlines.
+   Type: Fraunces for headings, Geist for text, Geist Mono for numbers and labels.
+   ========================================================================== */
+
+:root {
+  /* Logo greens (sampled from the logo, deep → light) */
+  --green-900: #1d5512;
+  --green-800: #2c701b; /* logo deep green: buttons, accents */
+  --green-700: #357f22;
+  --green-600: #4e9a2e;
+  --green-500: #609747; /* logo leaf green */
+  --green-400: #82b160;
+  --green-300: #a6d98a; /* logo light green */
+  --green-200: #cfeab9;
+  --green-100: #e5f3d8;
+  --green-50: #f2f9ec;
+  --lime: #d6efbd; /* highlighter fill */
+
+  /* Surfaces (light only) */
+  --bg: #fbfcf8;
+  --bg-tint: #eff6e9; /* alternate sections */
+  --surface: #ffffff;
+  --surface-2: #f6f9f2;
+  --line: rgba(20, 36, 14, 0.12);
+  --line-soft: rgba(20, 36, 14, 0.07);
+  --line-strong: rgba(20, 36, 14, 0.2);
+
+  /* Text */
+  --text: #13200f;
+  --muted: #566252;
+  --muted-2: #889384;
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-y: clamp(84px, 10.5vw, 148px);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: clamp(24px, 3.4vw, 40px);
+  --shadow-sm: 0 1px 2px rgba(20, 40, 12, 0.06), 0 6px 16px -8px rgba(20, 40, 12, 0.12);
+  --shadow-md: 0 2px 4px rgba(20, 40, 12, 0.05), 0 24px 44px -24px rgba(20, 40, 12, 0.24);
+  --shadow-lg: 0 4px 8px rgba(20, 40, 12, 0.05), 0 40px 70px -34px rgba(20, 40, 12, 0.3);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+html.is-loading,
+html.menu-open {
+  overflow: hidden;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+::selection {
+  background: var(--lime);
+  color: var(--green-900);
+}
+:focus-visible {
+  outline: 2px solid var(--green-600);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Very light paper grain for a tactile finish */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+}
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+/* Pale-green rounded panels that alternate with the page */
+.sheet {
+  position: relative;
+  background: var(--bg-tint);
+  border-radius: var(--radius-xl);
+  margin-inline: clamp(8px, 1.2vw, 16px);
+  padding-block: var(--section-y);
+  overflow: clip; /* clip (not hidden) keeps position: sticky working inside */
+}
+
+/* ---------- Brand logo image ---------- */
+.brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  user-select: none;
+}
+
+/* ---------- Section heading ---------- */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 820px;
+  margin-bottom: clamp(44px, 6.5vw, 80px);
+}
+.section-head--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+/* Small mono label above a section title */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green-800);
+}
+.section-title {
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+}
+.section-title .anim-heading__line {
+  text-wrap: balance;
+}
+.section-text {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  max-width: 560px;
+}
+
+/* Word-by-word reveal headings */
+.anim-heading__line {
+  display: block;
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.08em 0.16em;
+  margin: -0.08em -0.08em -0.16em;
+}
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+/* Accent words: Fraunces italic in the logo's deep green */
+.accent {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--green-800);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 54px;
+  padding: 0 8px 0 24px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.45s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    transform 0.25s var(--ease);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+/* Round arrow badge: on hover the arrow flies out and a fresh one slides in */
+.btn__icon {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition:
+    background-color 0.45s var(--ease),
+    color 0.45s var(--ease);
+}
+.btn__arrow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.5s var(--ease);
+}
+.btn__arrow--next {
+  transform: translate(-110%, 110%);
+}
+.btn:hover .btn__arrow {
+  transform: translate(110%, -110%);
+}
+.btn:hover .btn__arrow--next {
+  transform: none;
+}
+
+/*
+ * Main call to action: solid logo green with a lime arrow badge. On hover a flat lime
+ * fill sweeps across from the left and the badge swaps to green.
+ */
+.btn--primary {
+  background: var(--green-800);
+  color: #fff;
+  box-shadow: 0 12px 26px -16px rgba(29, 85, 18, 0.9);
+}
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.6s var(--ease);
+}
+.btn--primary:hover:not(:disabled) {
+  color: var(--green-900);
+  border-color: var(--green-800);
+  box-shadow: 0 16px 30px -16px rgba(29, 85, 18, 0.75);
+}
+.btn--primary:hover:not(:disabled)::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+.btn--primary .btn__icon {
+  background: var(--lime);
+  color: var(--green-900);
+}
+.btn--primary:hover:not(:disabled) .btn__icon {
+  background: var(--green-800);
+  color: #fff;
+}
+/* Attention pulse for the main call to action; stops while hovered */
+.btn--pulse {
+  animation: btn-pulse 2.8s var(--ease) 2.5s infinite;
+}
+.btn--pulse:hover {
+  animation: none;
+}
+@keyframes btn-pulse {
+  0% {
+    box-shadow:
+      0 12px 26px -16px rgba(29, 85, 18, 0.9),
+      0 0 0 0 rgba(78, 154, 46, 0.5);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 12px 26px -16px rgba(29, 85, 18, 0.9),
+      0 0 0 16px rgba(78, 154, 46, 0);
+  }
+}
+.btn--sm {
+  height: 44px;
+  padding: 0 6px 0 18px;
+  font-size: 0.875rem;
+  gap: 10px;
+}
+.btn--sm .btn__icon {
+  width: 32px;
+  height: 32px;
+}
+.btn--block {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 200;
+  background: var(--green-800);
+  transform-origin: 0 50%;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

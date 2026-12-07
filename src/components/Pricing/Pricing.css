@@ -1,0 +1,200 @@
+/*
+ * 06 · Pricing: one rate sheet. Bookkeeping, the service with a published rate, has the
+ * tall tinted panel on the left with the rate set large; Catch-Up and Payroll stack on
+ * the right. Hairlines divide the three panels; everything sits square and aligned.
+ */
+.pricing .section-head {
+  margin-bottom: clamp(36px, 4.6vw, 56px);
+}
+
+/* The sheet: a 1px gap over a line-coloured backing draws the hairlines between panels */
+.rates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--line);
+  box-shadow:
+    0 1px 2px rgba(20, 40, 12, 0.05),
+    0 30px 60px -38px rgba(20, 40, 12, 0.3);
+}
+
+.rate {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(28px, 3.4vw, 46px);
+  background: var(--surface);
+}
+.rate--featured {
+  grid-row: 1 / span 2;
+  justify-content: space-between;
+  gap: 48px;
+  background: var(--green-50);
+}
+
+.rate__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rate__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--green-200);
+  background: var(--green-50);
+  color: var(--green-800);
+  transition:
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.rate--featured .rate__icon {
+  background: var(--surface);
+}
+.rate__name {
+  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+  letter-spacing: -0.025em;
+  color: var(--green-900);
+}
+
+.rate__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* The published rate, set large with a highlighter stroke behind it */
+.rate__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(44, 112, 27, 0.2);
+}
+.rate__figure {
+  position: relative;
+  display: inline-block;
+}
+.rate__marker {
+  position: absolute;
+  left: -0.1em;
+  right: -0.12em;
+  bottom: 0.06em;
+  height: 0.36em;
+  border-radius: 4px;
+  background: var(--lime);
+  transform-origin: 0 50%;
+}
+.rate__figure strong {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 8.4vw, 7.4rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--green-900);
+}
+.rate__unit {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.rate__text {
+  max-width: 520px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Payroll rates */
+.rate__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+.rate__table th {
+  padding: 0 12px 10px;
+  border-bottom: 1.5px solid var(--text);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rate__table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.3s var(--ease);
+}
+.rate__table th:last-child,
+.rate__table td:last-child {
+  text-align: right;
+}
+.rate__table td:first-child {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--green-900);
+}
+
+@media (hover: hover) {
+  .rate:hover .rate__icon {
+    background: var(--green-800);
+    border-color: var(--green-800);
+    color: #fff;
+  }
+  .rate__table tbody tr:hover td {
+    background: var(--green-50);
+  }
+}
+
+/* Note under the sheet */
+.pricing__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.pricing__note svg {
+  flex-shrink: 0;
+  color: var(--green-800);
+}
+
+/* Tablets and phones: the three panels stack */
+@media (max-width: 900px) {
+  .rates {
+    grid-template-columns: 1fr;
+  }
+  .rate--featured {
+    grid-row: auto;
+    gap: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .rate {
+    padding: 26px 20px;
+  }
+  .rate__table th,
+  .rate__table td {
+    padding-inline: 8px;
+  }
+  .pricing__note {
+    align-items: flex-start;
+  }
+  .pricing__note svg {
+    margin-top: 3px;
+  }
+}

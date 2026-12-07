@@ -1,0 +1,12 @@
+.video-section {
+  padding-bottom: var(--section-y);
+}
+.video-section__inner {
+  perspective: 1400px;
+}
+.video-section__frame {
+  max-width: 1120px;
+  margin-inline: auto;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}

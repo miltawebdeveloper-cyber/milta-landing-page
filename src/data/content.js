@@ -1,0 +1,258 @@
+/**
+ * Every word shown on the site lives here, copied word for word from the client's
+ * content document.
+ *
+ * - Text in [square brackets] is a placeholder from that document, shown as written.
+ *   Replace it with the real detail (brackets included).
+ * - In headings, *asterisks* only switch words to the green italic style and \n
+ *   breaks the line. Neither changes the wording.
+ */
+
+export const nav = {
+  links: [
+    { label: 'Our Services', href: '#services' },
+    { label: 'How It Works', href: '#how-it-works' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'FAQ', href: '#faq' },
+  ],
+  cta: 'Get a Free Estimate',
+};
+
+/* 1. Hero Section */
+export const hero = {
+  title: 'Bookkeeping and Payroll for US Small Businesses, *From One Team*',
+  subtitle:
+    'Accurate books, on-time pay runs and clear monthly reports from a dedicated offshore team. You review and approve.',
+  button: 'Get a Free Estimate',
+  // Reads as one sentence; split only so the figure can be set large.
+  savings: {
+    before: 'Save Up to',
+    figure: '50-60%',
+    after: 'on Your Outsourcing Costs — Without Reducing Service Quality or Scope.',
+  },
+  highlights: 'Skilled Account Manager · US-hour overlap · Secure access',
+};
+
+/* 2. Video. Add a video file path (e.g. './videos/intro.mp4') or a YouTube / Vimeo link. */
+export const video = {
+  src: '',
+  poster: '',
+};
+
+/* 3. Problem → Solution */
+export const problemSolution = {
+  eyebrow: 'Problem → Solution',
+  title: 'Sound Familiar?\n*Here Is How We Fix It.*',
+  columns: { problem: 'Problem', solution: 'solution' },
+  rows: [
+    {
+      problem:
+        'You do the books at night or on weekends. Your evenings go to receipts and spreadsheets instead of your family or your business.',
+      solution:
+        'We take over the monthly work. Our team categorizes transactions and reconciles your accounts, so your evenings are yours again.',
+    },
+    {
+      problem: 'You do not know your real profit until tax time. Decisions get made without clear numbers.',
+      solution:
+        'You get a profit and loss statement and balance sheet every month. You review them with your account manager and always know where you stand.',
+    },
+    {
+      problem: 'Payroll takes hours every pay period, and you worry about errors or missed dates.',
+      solution:
+        'We prepare every pay run and track filing dates. You only review and approve. A check cycle before going live catches mistakes early.',
+    },
+    {
+      problem: 'Your books are behind, and your CPA is asking for statements you do not have.',
+      solution:
+        'Our catch-up service reconciles past months and cleans up your accounts. You get financial statements your CPA can use.',
+    },
+    {
+      problem: 'Your current bookkeeper is slow to reply.',
+      solution:
+        'You get a named account manager. One person who knows your business and replies during your US working hours.',
+    },
+  ],
+};
+
+/* 4. Our Services */
+export const services = {
+  title: 'Our *Services*',
+  button: 'Get a Free Estimate',
+  items: [
+    {
+      key: 'bookkeeping',
+      title: 'Monthly Bookkeeping',
+      points: [
+        'Transaction categorization',
+        'Bank and credit card reconciliation',
+        'Profit and loss statement and balance sheet each month',
+        'Monthly questions and review with your account manager',
+      ],
+    },
+    {
+      key: 'catchup',
+      title: 'Catch-Up Bookkeeping',
+      points: [
+        'Review of past months',
+        'Categorization and reconciliation',
+        'Chart of accounts cleanup',
+        'Financial statements for the period covered',
+      ],
+    },
+    {
+      key: 'payroll',
+      title: 'Payroll Services',
+      points: [
+        'Pay run preparation for employees and contractors',
+        'Pay stubs and payroll reports',
+        'Filing date calendar',
+        'Payroll tax filings, W-2 and 1099 forms: include only if you provide them]',
+      ],
+    },
+  ],
+};
+
+/* 5. How It Works */
+export const howItWorks = {
+  title: 'How It *Works*',
+  tabs: [
+    {
+      key: 'bookkeeping',
+      label: 'Bookkeeping',
+      steps: [
+        'Free review of your current books.',
+        'Agree on the scope and estimated hours.',
+        'Secure access setup and onboarding.',
+        'Monthly close and reports by [day of month].',
+      ],
+    },
+    {
+      key: 'catchup',
+      label: 'Catch-Up',
+      steps: [
+        'Share read-only access or statements.',
+        'Receive the scope, estimated hours and timeline.',
+        'We clean up the books.',
+        'Review the results together.',
+      ],
+    },
+    {
+      key: 'payroll',
+      label: 'Payroll (workflow)',
+      steps: [
+        'Free review of your current payroll setup.',
+        'Share employee details and pay schedule through a secure channel.',
+        'We run a check cycle before going live.',
+        'We prepare each pay run; you review and approve it.',
+        'We track filing dates and send your payroll reports.',
+      ],
+    },
+  ],
+};
+
+/* 6. Pricing */
+export const pricing = {
+  title: 'Pricing',
+  plans: [
+    {
+      key: 'bookkeeping',
+      name: 'Bookkeeping',
+      price: '$12',
+      unit: 'per hour.',
+      text: 'Fair rate, quality work, and the same careful standard on every hour. Estimate after the free review.',
+    },
+    {
+      key: 'catchup',
+      name: 'Catch-Up',
+      text: 'Cost depends on the number of months and their condition. You get a fixed estimate before us start.',
+    },
+    {
+      key: 'payroll',
+      name: 'Payroll',
+      text: 'Pricing is based on your number of employees and pay frequency. Tell us your employee count, and we will send a quote.',
+      table: {
+        head: ['Employees', 'Price per pay run/month'],
+        rows: [
+          ['1–5', '[add price]'],
+          ['6–15', '[add price]'],
+          ['16+', 'Custom quote'],
+        ],
+      },
+    },
+  ],
+  note: '[Add any minimum hours, setup fee or software cost.]',
+};
+
+/* 7. Why Work With Us */
+export const why = {
+  title: 'Why Work *With Us*',
+  items: [
+    'A named account manager.',
+    'Overlap with your US working hours: [hours and time zone].',
+    'We work in your software: [list software you actually support].',
+    'Our team is based in [city, country].',
+  ],
+};
+
+/* 8. Data Security */
+export const security = {
+  title: 'Data *Security*',
+  text: 'Your records stay protected. [Describe the controls you actually use, for example, multi-factor login, role-based access, signed confidentiality agreements and encrypted file sharing.]',
+};
+
+/* 9. FAQ. An answer is either a string or a list of blocks (text, or a list of names). */
+export const faq = {
+  title: 'FAQ',
+  items: [
+    {
+      q: 'Do I need to change software?',
+      a: [
+        'Usually not. We work in accounting software',
+        { list: ['QuickBooks Online', 'QuickBooks Desktop', 'Xero', 'Wave Accounting', 'Zoho Books', 'Odoo'] },
+        { label: 'Payroll platforms', list: ['Gusto', 'ADP', 'Paychex', 'Xero Payroll', 'Zoho Payroll', 'Odoo Payroll'] },
+        ', and we adapt to the tools you already use. If your software is not on our list, just give us a quick walkthrough at the start. Once we understand your setup, we take it from there.',
+      ],
+    },
+    { q: 'Can you switch our payroll mid-year?', a: 'Yes, after we review your year-to-date records.' },
+    { q: 'Who approves payroll?', a: 'You do, before every run.' },
+    { q: 'How long does catch-up take?', a: 'It depends on volume. We give a timeline with your estimate.' },
+    {
+      q: 'Where is your team?',
+      a: 'We are based in the southern part of India and overlap with US hours from [EST, CST, MST, PST]',
+    },
+  ],
+};
+
+/* 10. Closing Section + Form */
+export const closing = {
+  title: 'Get Your Evenings Back and *Your Books Current*',
+  fields: {
+    name: 'Name',
+    email: 'Work email',
+    phone: 'Phone',
+    need: 'what do you need?',
+  },
+  button: 'Get a Free Estimate',
+  // The business overview video: a file path or a YouTube / Vimeo link.
+  video: {
+    src: '',
+    poster: '',
+  },
+};
+
+/* 11. Footer */
+export const footer = {
+  privacy: { label: 'Privacy policy', href: '#' }, // set href to your privacy policy page
+};
+
+/* Thank-You Page */
+export const thankYou = {
+  title: 'Thank you, we have your request',
+  // Reads as one sentence; "[Pop-up Form Section]" is the link that opens the pop-up.
+  text: {
+    before: 'We will reply within an hour; you can also pick a meeting time now: ',
+    link: '[Pop-up Form Section]',
+    after: '.',
+  },
+  note: '[In that Pop-up Form Section we need to add the Price Value]',
+};

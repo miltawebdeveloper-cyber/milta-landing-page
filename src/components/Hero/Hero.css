@@ -1,0 +1,261 @@
+/* 01 · Hero: headline at left; arch-framed photo, round inset and savings card at right */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(130px, 17vh, 176px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+  overflow: hidden;
+}
+/* While the video section is hidden, keep a clear gap before the next panel */
+.hero + .sheet {
+  margin-top: clamp(28px, 5vw, 72px);
+}
+/* Ledger columns behind the hero */
+.hero__rules {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+  pointer-events: none;
+}
+.hero__rules span {
+  border-left: 1px solid var(--line-soft);
+}
+.hero__rules span:first-child {
+  grid-column: 2;
+}
+
+.hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 80px);
+}
+.hero__title {
+  font-size: clamp(2.5rem, 4.7vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+.hero__title .anim-heading__line {
+  text-wrap: balance;
+}
+.hero__subtitle {
+  max-width: 540px;
+  margin: 28px 0 38px;
+  color: var(--muted);
+  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.hero__cta {
+  height: 60px;
+  padding-left: 28px;
+  font-size: 1rem;
+}
+.hero__cta .btn__icon {
+  width: 44px;
+  height: 44px;
+}
+
+/* ---------- Visual: arch photo + inset + savings card ---------- */
+.hero__visual {
+  --inset-left: clamp(48px, 6vw, 84px);
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: 100%;
+  max-width: 540px;
+  padding: 18px 18px clamp(36px, 4vw, 52px) var(--inset-left);
+}
+/* Arch: a semicircle on top (50% of the width = 40% of a 4:5 height), soft corners below */
+.hero__photo,
+.hero__arch-line {
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg) var(--radius-lg);
+}
+.hero__photo {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: var(--green-100);
+}
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 116%;
+  margin-top: -12%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.hero__arch-line {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: calc(100% - var(--inset-left) - 18px);
+  border: 1.5px solid rgba(44, 112, 27, 0.4);
+}
+
+/* Round inset photo with a slowly turning dashed ring */
+.hero__inset {
+  position: absolute;
+  z-index: 1;
+  top: 13%;
+  right: 0;
+  width: clamp(104px, 10vw, 140px);
+  aspect-ratio: 1;
+}
+.hero__inset img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 18px 34px -16px rgba(20, 40, 12, 0.45);
+}
+.hero__inset-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(44, 112, 27, 0.55);
+  animation: spin 40s linear infinite;
+}
+
+/* Savings card: solid lime, pinned over the photo's lower-left corner */
+.hero__save-wrap {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 70%);
+}
+.hero__save {
+  padding: 22px 24px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(44, 112, 27, 0.18);
+  background: var(--lime);
+  color: var(--green-900);
+  box-shadow: 0 30px 50px -28px rgba(29, 85, 18, 0.55);
+}
+.hero__save-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero__save-before {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 44px;
+}
+.hero__bar {
+  width: 18px;
+  border-radius: 5px 5px 2px 2px;
+  transform-origin: bottom;
+}
+.hero__bar--before {
+  height: 100%;
+  border: 1.5px solid var(--green-800);
+}
+.hero__bar--after {
+  height: 45%;
+  background: var(--green-800);
+}
+.hero__save-figure {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 4.4vw, 4.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.hero__save-after {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ---------- Highlights: one ruled line, exactly as written ---------- */
+.hero__highlights {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.hero__hl {
+  white-space: nowrap;
+}
+.hero__hl-sep {
+  padding-inline: 0.35em;
+  font-weight: 700;
+  color: var(--green-600);
+}
+
+/* Narrow desktops and tablets: photo column a little smaller */
+@media (max-width: 1100px) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  }
+  .hero__save-wrap {
+    width: min(280px, 76%);
+  }
+}
+/* Phones and portrait tablets: text first, then the photo */
+@media (max-width: 860px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+  }
+  .hero__visual {
+    --inset-left: 0px;
+    justify-self: center;
+    max-width: 480px;
+    padding: 18px 18px 64px 0;
+  }
+  .hero__inset {
+    top: 10%;
+    width: 96px;
+  }
+  .hero__save-wrap {
+    left: 14px;
+    width: min(300px, 80%);
+  }
+}
+@media (max-width: 760px) {
+  .hero__highlights {
+    padding-block: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .hero__cta,
+  .hero__cta-wrap,
+  .hero__magnet {
+    width: 100%;
+  }
+  .hero__cta {
+    justify-content: space-between;
+  }
+  .hero__save {
+    padding: 18px 20px 20px;
+  }
+}
