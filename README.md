@@ -196,6 +196,14 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
 
 ## Notes
 
+- Tracking tags are in `index.html`. In the head: **Google Tag Manager** (container
+  `GTM-KKDHN69C`, Google's standard snippet, with its `<noscript>` part at the top of the body),
+  then the **Google tag** for Google Ads (`AW-18613351355`), then the **Page view conversion**
+  (`AW-18613351355/7_UOCJvT08cdELvnxKtF`, value 100 USD). The conversion is sent once each
+  time the page is opened, including on a computer running the site locally; moving to the
+  thank-you or legal pages does not open the page again, so it is not sent again. If the Tag
+  Manager container also has a Google Ads conversion tag for the same label, remove one of the
+  two, or the conversion will be counted twice
 - Fonts load from Google Fonts in `index.html`: **Instrument Serif** for headings and large
   figures, **Instrument Sans** for text, buttons and small capital labels.
 - Colours (the `:root` variables in `src/styles/global.css`) are the logo greens only: deep green
