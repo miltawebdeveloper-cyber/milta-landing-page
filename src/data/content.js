@@ -15,7 +15,7 @@ export const nav = {
     { label: 'Pricing', href: '#pricing' },
     { label: 'FAQ', href: '#faq' },
   ],
-  cta: 'Get a Free Estimate',
+  cta: 'Start Free Trial Task',
 };
 
 /* 1. Hero Section */
@@ -23,7 +23,7 @@ export const hero = {
   title: 'Bookkeeping and Payroll for US Small Businesses, *From One Team*',
   subtitle:
     'Accurate books, on-time pay runs and clear monthly reports from a dedicated offshore team. You review and approve.',
-  button: 'Get a Free Estimate',
+  button: 'Start Free Trial Task',
   // Reads as one sentence; split only so the figure can be set large.
   savings: {
     before: 'Save Up to',
@@ -32,6 +32,14 @@ export const hero = {
   },
   highlights: 'Skilled Account Manager · US-hour overlap · Secure access',
 };
+
+/* Figures row, right after the banner. Each figure counts up from zero to exactly this text. */
+export const stats = [
+  { figure: '10+', label: 'Years Of Success' },
+  { figure: '100+', label: 'Happy Clients' },
+  { figure: '1,000+', label: 'Completed Projects' },
+  { figure: '10+', label: 'Software Used' },
+];
 
 /* 2. Video. Add a video file path (e.g. './videos/intro.mp4') or a YouTube / Vimeo link. */
 export const video = {
@@ -77,7 +85,7 @@ export const problemSolution = {
 /* 4. Our Services */
 export const services = {
   title: 'Our *Services*',
-  button: 'Get a Free Estimate',
+  button: 'Start Free Trial Task',
   items: [
     {
       key: 'bookkeeping',
@@ -193,7 +201,7 @@ export const why = {
     'Our team is based in [city, country].',
   ],
   // The site's existing call to action, repeated beside the reasons
-  button: 'Get a Free Estimate',
+  button: 'Start Free Trial Task',
 };
 
 /* 8. Data Security */
@@ -208,19 +216,26 @@ export const faq = {
   items: [
     {
       q: 'Do I need to change software?',
-      a: [
-        'Usually not. We work in accounting software',
-        { list: ['QuickBooks Online', 'QuickBooks Desktop', 'Xero', 'Wave Accounting', 'Zoho Books', 'Odoo'] },
-        { label: 'Payroll platforms', list: ['Gusto', 'ADP', 'Paychex', 'Xero Payroll', 'Zoho Payroll', 'Odoo Payroll'] },
-        ', and we adapt to the tools you already use. If your software is not on our list, just give us a quick walkthrough at the start. Once we understand your setup, we take it from there.',
-      ],
+      a: 'Usually not. We work in accounting software (QuickBooks Online, QuickBooks Desktop, Xero, Wave Accounting, Zoho Books, Odoo) and payroll platforms (Gusto, ADP, Paychex, Xero Payroll, Zoho Payroll, Odoo Payroll), and we adapt to the tools you already use. If your software is not on our list, just give us a quick walkthrough at the start. Once we understand your setup, we take it from there.',
+    },
+    {
+      q: 'Is the $499 price really fixed?',
+      a: 'Yes. Pick your industry, and your price is confirmed in writing after the free review. It does not change by the hour.',
+    },
+    {
+      q: 'Is the $499 price available to CPA and accounting firms?',
+      a: 'No. Firms have their own partner rate of $12 per hour, with an estimate after a free review.',
+    },
+    {
+      q: 'What is the free trial task?',
+      a: 'We do one real task for you first, so you see our work before you decide.',
     },
     { q: 'Can you switch our payroll mid-year?', a: 'Yes, after we review your year-to-date records.' },
     { q: 'Who approves payroll?', a: 'You do, before every run.' },
     { q: 'How long does catch-up take?', a: 'It depends on volume. We give a timeline with your estimate.' },
     {
       q: 'Where is your team?',
-      a: 'We are based in the southern part of India and overlap with US hours from [EST, CST, MST, PST]',
+      a: 'We are based in the southern part of India and overlap with US hours from [EST, CST, MST, PST].',
     },
   ],
 };
@@ -265,7 +280,7 @@ export const closing = {
   },
   // Shown under the form when sending fails
   failed: 'Something went wrong. Please try again or email us directly.',
-  button: 'Get a Free Estimate',
+  button: 'Start Free Trial Task',
   // The business overview video: a file path or a YouTube / Vimeo link.
   video: {
     src: '',
@@ -300,16 +315,193 @@ export const footer = {
   ],
 };
 
-/* Thank-You Page */
-export const thankYou = {
-  title: 'Thank you, we have your request',
-  // The small pop-up shown over the form once it is sent (the title above, then this line).
-  popup: 'We will reply to you soon.',
-  // Reads as one sentence; "[Pop-up Form Section]" is the link that opens the pop-up.
-  text: {
-    before: 'We will reply within an hour; you can also pick a meeting time now: ',
-    link: '[Pop-up Form Section]',
-    after: '.',
+/* Legal pages: Terms of Service and Privacy Policy, opened from the footer links.
+   Each has its own address (the hash) so it can be linked to directly. The text is the
+   main website's, word for word. A section may have paragraphs (text), a bulleted list
+   (list) and/or titled points (items). */
+export const legal = {
+  terms: {
+    hash: '#terms-of-service',
+    title: 'Terms of Service',
+    intro: [
+      'These Terms of Service outline the rules and guidelines for using Miltafs’ accounting and financial services. Please read them carefully before proceeding.',
+    ],
+    sections: [
+      {
+        heading: '1. Introduction',
+        text: [
+          'Welcome to Miltafs! These Terms and Conditions ("Terms") govern your use of our accounting services and website. By engaging with Miltafs, you agree to be bound by these Terms. Milta Accounting Service can help your business grow — we are a top outsourcing solution for your accounting needs in Coimbatore. Our services include tax planning & preparation, CPA service, Virtual Assistance, data entry, and more. Let\'s look at an overview of our outsourced accounting services.',
+        ],
+      },
+      {
+        heading: '2. Services Provided',
+        text: [
+          'Miltafs offers a range of accounting services to U.S.-based clients, including tax preparation, financial reporting, and bookkeeping. All services are provided remotely from our office in India.',
+        ],
+      },
+      {
+        heading: '3. Client Responsibilities',
+        text: [
+          'Clients agree to provide accurate and complete financial information in a timely manner. You are responsible for ensuring that all data you submit complies with U.S. tax laws and regulations.',
+        ],
+      },
+      {
+        heading: '4. Payment Terms',
+        text: [
+          'Our services are billed monthly unless otherwise agreed upon. Payments must be made in U.S. dollars through accepted payment methods. Late payments may incur additional fees.',
+        ],
+      },
+      {
+        heading: '5. Disclaimer of Warranties',
+        text: [
+          'Miltafs provides services on an "as-is" basis. We make no warranties, expressed or implied, regarding the accuracy, timeliness, or completeness of the services provided.',
+        ],
+      },
+      {
+        heading: '6. Limitation of Liability',
+        text: [
+          'Miltafs will not be liable for any direct, indirect, or consequential damages caused by errors, omissions, or delays in the services provided.',
+        ],
+      },
+      {
+        heading: '7. Governing Law and Dispute Resolution',
+        text: [
+          'These Terms will be governed and construed in conformity with United States laws. Any disagreements shall be addressed through arbitration or in a U.S. court with sufficient authority.',
+        ],
+      },
+      {
+        heading: '8. Intellectual Property',
+        text: [
+          'All content, trademarks, and other intellectual property on the Miltafs website are the sole property of Miltafs and cannot be used without written permission.',
+        ],
+      },
+      {
+        heading: '9. Termination',
+        text: [
+          'Either party may terminate the services with thirty days\' notice. Any unpaid payments will become immediately due upon termination.',
+        ],
+      },
+      {
+        heading: '10. Amendments',
+        text: [
+          'Miltafs reserves the right to amend these Terms at any time. Updates will be communicated via email or posted as a notice on our website.',
+        ],
+      },
+    ],
+    closing: [
+      'Let Miltafs be your reliable partner in attaining your financial objectives. Whether you’re searching for experienced bookkeeping, accounting, or financial counsel, we’re here to help.',
+      'Contact us today for a free consultation and take the first step toward financial success!',
+    ],
   },
-  note: '[In that Pop-up Form Section we need to add the Price Value]',
+  privacy: {
+    hash: '#privacy-policy',
+    title: 'Privacy Policy',
+    lead: 'Your Trusted Partner in Financial Success',
+    intro: [
+      "Milta Accounting Service is more than just an accounting firm; we're your financial compass, guiding you towards a future where your business thrives. Based in India, we specialize in providing comprehensive accounting services to US clients, ensuring your financial operations run smoothly and efficiently.",
+      'Milta Accounting Service can help your business grow — we are a top Outsourcing Solution for your accounting needs in Coimbatore. Our services include tax planning & preparation, CPA service, virtual assistance, data entry, and more. Let’s look at an overview of our outsource accounting services.',
+    ],
+    sections: [
+      {
+        heading: 'Why Choose Miltafs?',
+        items: [
+          {
+            title: 'US Expertise',
+            text: 'Our team is well-versed in US accounting standards, regulations, and tax laws, ensuring compliance and minimizing risks.',
+          },
+          {
+            title: 'Personalized Service',
+            text: 'We build strong client relationships and tailor our services to your unique business needs.',
+          },
+          {
+            title: 'Efficiency and Accuracy',
+            text: 'We use advanced tools to streamline processes, reduce errors, and deliver timely, accurate reports.',
+          },
+          {
+            title: 'Cost-Effective Solutions',
+            text: 'Our offshore model offers significant cost savings without compromising quality.',
+          },
+          {
+            title: 'Data Security and Privacy',
+            text: 'We prioritize your financial data protection with robust encryption and security protocols.',
+          },
+        ],
+      },
+      {
+        heading: 'Our Services',
+        list: [
+          'Bookkeeping',
+          'Tax Planning & Preparations',
+          'Payroll Processing',
+          'CPA Service',
+          'Virtual Assistance',
+          'Digital Marketing',
+          'Data Entry',
+          'Controller Service',
+        ],
+      },
+      {
+        heading: '2. Information We Collect',
+        list: [
+          'Full names, email addresses, and contact details',
+          'Financial data, including tax documents and bank information',
+          'Information about business transactions',
+          'IP addresses and website usage data',
+        ],
+      },
+      {
+        heading: '3. How We Use Your Information',
+        list: [
+          'Provide accounting and financial services',
+          'Comply with U.S. tax laws and regulations',
+          'Communicate with you about your account and services',
+          'Improve and optimize our website and services',
+        ],
+      },
+      {
+        heading: '4. Data Sharing',
+        list: [
+          'When required by law (e.g., IRS or U.S. government authorities)',
+          'With trusted service providers (e.g., cloud storage or accounting software) to fulfill our services',
+        ],
+      },
+      {
+        heading: '5. Data Storage & Retention',
+        text: [
+          'Personal data is securely stored on servers in India or the United States. We retain data as long as necessary to provide services and comply with legal obligations.',
+        ],
+      },
+      {
+        heading: '6. Security',
+        text: [
+          'Miltafs implements strong encryption and access controls to protect your data against unauthorized access or disclosure.',
+        ],
+      },
+      {
+        heading: '7. Your Rights',
+        text: [
+          'You may request access, correction, or deletion of your personal data at any time. Contact us at info@miltafs.com to exercise these rights.',
+        ],
+      },
+      {
+        heading: '8. Cookies',
+        text: [
+          'Our website uses cookies to enhance your experience. You may disable cookies in your browser settings, but this may affect functionality.',
+        ],
+      },
+      {
+        heading: '9. Changes to this Privacy Policy',
+        text: [
+          'Miltafs reserves the right to update this privacy statement. Major changes will be communicated via email or website notice.',
+        ],
+      },
+    ],
+    closing: ['Let Miltafs help you achieve your financial goals. Contact us today for a free consultation.'],
+  },
+};
+
+/* Thank-You Page: shown at #thank-you once the estimate form is sent */
+export const thankYou = {
+  title: 'Thank you, we have your request.',
+  text: 'Our team will be in touch with you shortly to discuss your requirements.',
 };

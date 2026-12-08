@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Logo from '../ui/Logo';
-import { footer } from '../../data/content';
+import { footer, legal } from '../../data/content';
 import './Footer.css';
 
 /* Brand marks for the social links: Material Design icons (MIT), the same ones the main
@@ -18,9 +18,10 @@ const SOCIAL_ICONS = {
 
 /**
  * 11. Footer: the logo with a line about Milta, the India and USA offices, then the email
- * address and social links. Details in `footer` in content.js.
+ * address and social links; below, the links to the Terms of Service and Privacy Policy.
+ * Details in `footer` and `legal` in content.js. `currentHash` marks the legal page open.
  */
-export default function Footer() {
+export default function Footer({ currentHash }) {
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -68,6 +69,22 @@ export default function Footer() {
           </ul>
         </address>
       </div>
+
+      <nav className="container footer__bottom" aria-label="Legal">
+        <ul className="footer__legal">
+          {Object.values(legal).map((doc) => (
+            <li key={doc.hash}>
+              <a
+                className="footer__link footer__legal-link"
+                href={doc.hash}
+                aria-current={doc.hash === currentHash ? 'page' : undefined}
+              >
+                {doc.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </footer>
   );
 }

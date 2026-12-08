@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useState } from 'react';
 import { AlertCircle, ChevronDown, LoaderCircle } from 'lucide-react';
 import AnimatedHeading from '../ui/AnimatedHeading';
 import Reveal from '../ui/Reveal';
@@ -7,7 +7,7 @@ import BtnLabel from '../ui/BtnLabel';
 import VideoFrame from '../ui/VideoFrame';
 import { closing } from '../../data/content';
 import { digitsOnly, submitEstimate, validateEstimate } from '../../lib/submitEstimate';
-import SentPopup from './SentPopup';
+import { goToThankYou } from '../../lib/route';
 import './Closing.css';
 
 /** The order the fields appear in: the first one with a problem gets the focus. */
@@ -74,14 +74,13 @@ function Field({ name, label, required = false, error, as = 'input', options, pl
 /**
  * 10. Closing Section + Form: the headline centred over one wide form card, with the
  * business overview video below it once one is added. The form is sent through Brevo
- * (src/lib/submitEstimate.js and server/server.js); once sent, a small pop-up says thank you.
+ * (src/lib/submitEstimate.js and server/server.js); once sent, the Thank-You Page opens
+ * (components/ThankYou, at #thank-you).
  */
 export default function Closing() {
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState({});
   const [failure, setFailure] = useState('');
-  const [sent, setSent] = useState(false);
-  const submitRef = useRef(null);
   const { fields } = closing;
   // The video panel stays hidden until a video is added (closing.video.src in content.js).
   const hasVideo = Boolean(closing.video.src);
@@ -104,19 +103,13 @@ export default function Closing() {
     try {
       await submitEstimate(values);
       form.reset();
-      setSent(true);
+      goToThankYou();
     } catch (err) {
       setFailure(err.message);
     } finally {
       setSending(false);
     }
   };
-
-  // Closing the pop-up puts the keyboard focus back on the button.
-  const closeSent = useCallback(() => {
-    setSent(false);
-    submitRef.current?.focus();
-  }, []);
 
   // Contact number keeps digits only; a field's message clears as soon as it is edited.
   const onChange = (e) => {
@@ -193,7 +186,7 @@ export default function Closing() {
                     {failure}
                   </p>
                 )}
-                <button ref={submitRef} type="submit" className="btn btn--primary estimate-form__submit" disabled={sending}>
+                <button type="submit" className="btn btn--primary estimate-form__submit" disabled={sending}>
                   <BtnLabel>{closing.button}</BtnLabel>
                   {sending ? (
                     <span className="btn__icon" aria-hidden="true">
@@ -206,8 +199,6 @@ export default function Closing() {
               </div>
             </form>
           </Reveal>
-
-          <SentPopup open={sent} onClose={closeSent} />
 
           {hasVideo && (
             <Reveal className="closing__video" delay={0.2}>

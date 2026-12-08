@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1];
 // The button sits in the bottom-right corner. It steps aside while the form card or the
 // footer passes under that corner, so it never covers a field, a phone number or a link.
 const CORNER = 110;
-const AVOID = '.estimate-form, .footer__inner';
+const AVOID = '.estimate-form, .footer__inner, .footer__legal-link';
 
 function coversContent() {
   const w = window.innerWidth;

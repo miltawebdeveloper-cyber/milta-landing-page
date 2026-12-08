@@ -31,7 +31,6 @@ Every word on the site is in `src/data/content.js`, copied word for word from th
 | Video (section 2) | `video.src` in `content.js`: a file path (put the file in `public/`) or a YouTube / Vimeo link |
 | Business overview video (closing section) | `closing.video.src` in `content.js` |
 | Estimate form (Brevo) | Connected: see **The estimate form and Brevo** below. Set the `.env` settings on the server and send one test enquiry |
-| Pop-up form section and price value | Only on the thank-you page, which is not shown at the moment (see below). Still placeholders in the document |
 | Social share image | `og:image` in `index.html` needs the full https:// address once deployed |
 
 ## The estimate form and Brevo
@@ -82,11 +81,28 @@ see. A bot that fills it is told "sent", and nothing is emailed.
 
 Each section has its own look:
 
-1. **Hero**: headline, subheadline and button at left; at right a team photo in an arch frame
-   (revealed upward on load) on a plain pale-green disc, a round bookkeeping inset photo, and the
-   savings line on a deep-green card over the photo's corner (the figure counts up). The highlights
-   line sits on a pale-green capsule below, exactly as written, each phrase led by an icon in a
-   small white circle (person, clock, shield); on phones the three stack in a column
+- **Running line** (a sticky bar above the header, on every page): "Save Up to **50-60%** on Your Outsourcing
+  Costs — Without Reducing Service Quality or Scope." scrolls slowly from right to left on a slim
+  strip in the logo's deep green, the figure in light green. It pauses while the pointer is over
+  it and stands still for visitors who turn off motion. The text is `hero.savings` in
+  `content.js` (`src/components/Ticker/`). It stays at the top of the
+  screen while the page scrolls; the header bar below it hides on scroll down and comes back on
+  scroll up. The page offsets for both are `--ticker-h` and `--nav-h` in `global.css`
+
+1. **Hero banner**: at left on white, the headline in the site's heading style (Instrument Serif,
+   with "From One Team" in the green italic accent, as on every section title), then the short
+   text, the three highlights and the button. At right the accounting photo (an accountant
+   reviewing a chart on a tablet, with reports and a calculator) in black and white runs to the
+   screen edge, its left side cut into a chevron with a deep-green band along it (revealed with a
+   wipe from the right). On phones the photo follows the text at full width with a slanted top
+   edge. The savings line is not in the banner; it runs in the strip above the header. The three highlights sit in the banner, under the short text and
+   above the button, exactly as written, each phrase led by an icon in a small pale-green circle
+   (person, clock, shield); on phones the three stack in a column.
+   Right after the banner, the **figures row**: 10+ Years Of Success, 100+ Happy Clients,
+   1,000+ Completed Projects and 10+ Software Used, on a rounded pale-green panel (one shade
+   stronger than the section below, `--green-100`), each figure in the display serif in
+   deep green counting up from zero as it comes into view, its label below. Four across on
+   computers, two by two on tablets and phones (`stats` in `content.js`; `src/components/Stats/`)
 2. **Video**: a viewfinder frame that tilts flat as it scrolls into view
 3. **Problem → Solution**: a clean two-column table on a white card, on the pale-green band; each
    problem is struck through, an arrow points to the fix, and its tick settles in
@@ -115,18 +131,25 @@ Each section has its own look:
 11. **Footer**: the one dark (contrast) panel, in the deepest logo green, with the logo in white and
     light-green accents: the logo with a line about Milta, the India and USA offices (address and phone),
     the email address and the LinkedIn, Facebook, Instagram and YouTube links, as on the main
-    website (`footer` in `content.js`). Four columns on computers, two on tablets, one on phones
+    website (`footer` in `content.js`). Four columns on computers, two on tablets, one on phones.
+    Below them, on a row of their own, the **Terms of Service** link at the left end and the
+    **Privacy Policy** link at the right end
 
-**After the form is sent** the visitor stays on the page and a small pop-up appears over it: a
-tick, "Thank you, we have your request" and "We will reply to you soon." (`thankYou.popup`
-in `content.js`). It closes with its × button, Escape, or a click outside it
-(`src/components/Closing/SentPopup.jsx`). The form is cleared behind it.
+**Legal pages**: the Terms of Service and the Privacy Policy, with the main website's text word
+for word (`legal` in `content.js`; `src/components/Legal/`). Each has its own address,
+`#terms-of-service` and `#privacy-policy` (for example `https://your-site/#privacy-policy`), so
+they can be linked to from ads, emails or the main website. A page shows the title and opening
+text, the sections in one narrow column, then the closing lines on a pale-green panel with the
+"Start Free Trial Task" button, which goes back to the form. The header shows only the logo, which
+leads home, as does "Back to home"; the footer marks the page that is open, and the browser tab
+title follows the page
 
-The full **thank-you page** (`src/components/ThankYou/`, with the meeting pop-up and the
-price-value note) is kept but not shown. To bring it back, render it again in `src/App.jsx` and
-call `goToThankYou()` from `src/lib/route.js` after sending, instead of opening the pop-up.
-Without its own address there is no `#thank-you` URL to count conversions with: if Google Ads
-or Analytics needs one, fire a conversion event when the pop-up opens instead.
+**After the form is sent** the **Thank-You Page** opens (`src/components/ThankYou/`): a tick
+in a pale-green circle, "Thank you, we have your request." and "Our team will be in touch with
+you shortly to discuss your requirements." (`thankYou` in `content.js`), then a "Back to home"
+button. The header shows only the logo, and the footer stays. The page has its own address,
+`#thank-you`, so Google Ads or Analytics can count a conversion when it opens. If sending fails,
+the visitor stays on the form and sees the error message instead.
 
 Across the whole site (kept clean and professional: no ornamental lines, rings or patterns):
 
@@ -154,7 +177,7 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
 | --- | --- |
 | Colours, fonts, spacing, buttons | `src/styles/global.css` (`:root` variables) |
 | Logo | `src/assets/milta-logo.png` (shown by `src/components/ui/Logo.jsx`) |
-| Hero photos | `src/assets/hero/`: `team-960.webp` and `team-600.webp` (the arch photo, 4:5) and `books-360.webp` (the round inset, square). To use your own, replace these files keeping the same names and shapes |
+| Hero photo | `src/assets/hero/`: `banner-960.webp` and `banner-600.webp` (portrait, 4:5; shown in black and white by the `filter` on `.hero__photo img` in `Hero.css`). To use your own, replace these files keeping the same names and shape |
 | Favicon | `public/favicon.ico` |
 | Section order | `src/App.jsx` |
 
@@ -170,6 +193,6 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
   the other two are kept for small accents.
 - If a visitor has "reduce motion" turned on, smooth scrolling is off and
   animations are minimal.
-- Hero photos are from Unsplash under the Unsplash License (free for commercial use, no credit
-  required): `photo-1600880292203-757bb62b4baf` (team) and `photo-1554224155-6726b3ff858f`
-  (tax forms and calculator). A photo of your own team will feel more authentic when you have one.
+- The banner photo is from Unsplash under the Unsplash License (free for commercial use, no
+  credit required): `photo-1628348068343-c6a848d2b6dd` (an accountant reviewing a chart on a
+  tablet), cropped to 4:5. A photo of your own team will feel more authentic when you have one.

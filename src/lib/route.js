@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react';
+import { legal } from '../data/content';
 
 /**
- * Two "pages" without a server: the landing page, and the thank-you page at #thank-you.
- * A hash works on any static host and gives the thank-you page its own URL for
- * conversion tracking.
+ * "Pages" without a server, each at its own hash so it has its own address: the landing
+ * page, the Terms of Service (#terms-of-service) and the Privacy Policy (#privacy-policy).
+ * A hash works on any static host and on the Node server alike. The Thank-You Page
+ * (#thank-you) opens once the estimate form is sent, so it has its own address too.
  */
 export const THANK_YOU_HASH = '#thank-you';
 
-const current = () => (window.location.hash === THANK_YOU_HASH ? 'thank-you' : 'home');
+const ROUTES = {
+  [THANK_YOU_HASH]: 'thank-you',
+  [legal.terms.hash]: 'terms',
+  [legal.privacy.hash]: 'privacy',
+};
+
+const current = () => ROUTES[window.location.hash] ?? 'home';
 
 export function useRoute() {
   const [route, setRoute] = useState(current);
@@ -29,7 +37,18 @@ export function goToThankYou() {
   window.location.hash = THANK_YOU_HASH;
 }
 
-export function goHome() {
+/* A section to show once the landing page is back (e.g. '#estimate'); read once by App. */
+let pendingTarget = null;
+
+export function takePendingTarget() {
+  const target = pendingTarget;
+  pendingTarget = null;
+  return target;
+}
+
+/** Back to the landing page; with a target, it opens at that section instead of the top. */
+export function goHome(target) {
+  pendingTarget = typeof target === 'string' ? target : null;
   window.history.pushState(null, '', window.location.pathname + window.location.search);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import BtnArrow from '../ui/BtnArrow';
 import BtnLabel from '../ui/BtnLabel';
 import Logo from '../ui/Logo';
+import Ticker from '../Ticker/Ticker';
 import { nav } from '../../data/content';
 import { getLenis, scrollToTarget } from '../../lib/lenis';
 import { goHome } from '../../lib/route';
@@ -83,10 +84,14 @@ export default function Navbar({ ready, minimal = false }) {
 
   return (
     <>
+      {/* The running savings line: a sticky bar that stays at the very top of the screen.
+          The header bar sits just below it and hides on scroll down, returning on scroll up. */}
+      <Ticker />
+
       <motion.header
         className={`nav${scrolled ? ' nav--scrolled' : ''}${open ? ' nav--open' : ''}`}
-        initial={{ y: -110, opacity: 0 }}
-        animate={ready ? { y: hidden && !open ? -110 : 0, opacity: 1 } : { y: -110, opacity: 0 }}
+        initial={{ y: -150, opacity: 0 }}
+        animate={ready ? { y: hidden && !open ? -150 : 0, opacity: 1 } : { y: -150, opacity: 0 }}
         transition={{ duration: 0.7, ease: EASE, delay: ready && !scrolled ? 0.5 : 0 }}
       >
         <div className="container nav__inner">

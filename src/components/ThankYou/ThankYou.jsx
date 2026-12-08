@@ -1,10 +1,9 @@
-import { useCallback, useState } from 'react';
 import { motion } from 'motion/react';
-import { CalendarClock } from 'lucide-react';
 import AnimatedHeading from '../ui/AnimatedHeading';
-import Text from '../ui/Text';
-import MeetingPopup from './MeetingPopup';
+import BtnArrow from '../ui/BtnArrow';
+import BtnLabel from '../ui/BtnLabel';
 import { thankYou } from '../../data/content';
+import { goHome } from '../../lib/route';
 import './ThankYou.css';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -14,73 +13,65 @@ const draw = (delay, duration) => ({
   show: { pathLength: 1, opacity: 1, transition: { delay, duration, ease: EASE } },
 });
 
-/** Thank-You Page, shown at #thank-you after the estimate form is sent. */
-export default function ThankYou({ ready }) {
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  const { before, link, after } = thankYou.text;
-
+/**
+ * Thank-You Page, shown at #thank-you once the estimate form is sent: a tick that draws
+ * itself in a pale-green circle, the headline and the line below it (`thankYou` in
+ * content.js), and a button back to the home page. Centred on white.
+ */
+export default function ThankYou() {
   return (
-    <main className="thanks" id="top">
+    <section className="thanks">
       <div className="container thanks__inner">
         <motion.div
           className="thanks__badge"
           initial={{ scale: 0.6, opacity: 0 }}
-          animate={ready ? { scale: 1, opacity: 1 } : undefined}
+          animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: EASE }}
           aria-hidden="true"
         >
-          <span className="thanks__pulse" />
-          <motion.svg viewBox="0 0 96 96" initial="hidden" animate={ready ? 'show' : 'hidden'}>
-            <motion.circle
-              cx="48"
-              cy="48"
-              r="44"
-              fill="none"
-              stroke="#2c701b"
-              strokeWidth="3"
-              strokeLinecap="round"
-              variants={draw(0.2, 0.9)}
-            />
+          <motion.svg viewBox="0 0 64 64" initial="hidden" animate="show">
             <motion.path
-              d="M29 50 L42 62 L67 35"
+              d="M18 33 L28 43 L47 22"
               fill="none"
-              stroke="#2c701b"
-              strokeWidth="6"
+              stroke="currentColor"
+              strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              variants={draw(0.85, 0.55)}
+              variants={draw(0.45, 0.6)}
             />
           </motion.svg>
         </motion.div>
 
-        <AnimatedHeading as="h1" className="thanks__title" text={thankYou.title} trigger={ready} delay={0.4} />
+        <AnimatedHeading as="h1" className="thanks__title" text={thankYou.title} trigger delay={0.3} />
 
         <motion.p
           className="thanks__text"
           initial={{ opacity: 0, y: 20 }}
-          animate={ready ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.8, delay: 0.8, ease: EASE }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.75, ease: EASE }}
         >
-          {before}
-          <button type="button" className="thanks__link" onClick={() => setOpen(true)} aria-haspopup="dialog">
-            <CalendarClock size={18} aria-hidden="true" />
-            {link}
-          </button>
-          {after}
+          {thankYou.text}
         </motion.p>
 
-        <motion.p
-          className="thanks__note"
-          initial={{ opacity: 0, y: 16 }}
-          animate={ready ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+        <motion.div
+          className="thanks__actions"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
         >
-          <Text>{thankYou.note}</Text>
-        </motion.p>
+          <a
+            href="./"
+            className="btn btn--primary"
+            onClick={(e) => {
+              e.preventDefault();
+              goHome();
+            }}
+          >
+            <BtnLabel>Back to home</BtnLabel>
+            <BtnArrow />
+          </a>
+        </motion.div>
       </div>
-
-      <MeetingPopup open={open} onClose={close} />
-    </main>
+    </section>
   );
 }

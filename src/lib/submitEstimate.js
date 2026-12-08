@@ -1,8 +1,8 @@
 import { closing } from '../data/content';
 
 /**
- * The "Get a Free Estimate" form: checks the answers in the browser, then posts them to
- * /api/contact on the site's own Node server (server/server.js), which sends them through
+ * The estimate form (its button reads "Start Free Trial Task"): checks the answers in the
+ * browser, then posts them to /api/contact on the site's own Node server (server/server.js), which sends them through
  * Brevo (email template #11) to the Milta team. The Brevo key never reaches the browser.
  * Same fields, rules and messages as the main website's contact form.
  *

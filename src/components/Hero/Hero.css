@@ -1,24 +1,37 @@
 /*
- * Hero: the headline at left; at right the arch-framed photo on a plain pale-green disc,
- * with the round inset photo and the savings line on a deep-green card.
+ * Hero banner. Left, on white: the headline in the site's heading style, the short text,
+ * the three highlights and the button. Right: the accounting photo running to
+ * the screen edge, its left side cut into a chevron with a deep-green band along it.
  */
 .hero {
   position: relative;
   isolation: isolate;
-  padding-top: clamp(130px, 17vh, 176px);
-  padding-bottom: clamp(40px, 5vw, 64px);
+  padding-top: var(--header-h); /* the fixed header with its running line */
+  padding-bottom: clamp(8px, 1.5vw, 16px);
   overflow: hidden;
 }
 /* While the video section is hidden, keep a clear gap before the next panel */
 .hero + .sheet {
   margin-top: clamp(28px, 5vw, 72px);
 }
-.hero__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: clamp(36px, 5vw, 80px);
+/* A size container, so the photo can reach exactly to the screen edge */
+.hero__banner {
+  container-type: inline-size;
 }
+.hero__layout {
+  /* Space between the container and the screen edge */
+  --edge: max(var(--gutter), (100cqw - var(--container)) / 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  column-gap: clamp(28px, 3vw, 48px);
+  min-height: clamp(600px, calc(100svh - var(--header-h) - 70px), 760px);
+}
+.hero__main {
+  align-self: center;
+  padding-block: clamp(40px, 5vw, 68px);
+}
+
+/* ---------- Headline: the site's heading style (Instrument Serif, green italic accent) ---------- */
 .hero__title {
   font-size: clamp(3rem, 5.7vw, 5.5rem);
   font-weight: 400;
@@ -28,11 +41,12 @@
 .hero__title .anim-heading__line {
   text-wrap: balance;
 }
+
 .hero__subtitle {
-  max-width: 540px;
-  margin: 30px 0 40px;
+  max-width: 500px;
+  margin: 24px 0 26px;
   color: var(--muted);
-  font-size: clamp(1.04rem, 1.4vw, 1.2rem);
+  font-size: clamp(1.04rem, 1.3vw, 1.15rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -43,155 +57,54 @@
   font-size: 1rem;
 }
 
-/* ---------- Visual: arch photo + inset + savings card ---------- */
+/* ---------- Visual: chevron photo with the green band, running to the screen edge ---------- */
 .hero__visual {
-  --inset-left: clamp(48px, 6vw, 84px);
+  --notch: clamp(72px, 8vw, 132px); /* how far the chevron's point sticks out */
+  --band: clamp(16px, 1.7vw, 26px); /* width of the green band along the edge */
   position: relative;
-  isolation: isolate;
-  justify-self: end;
-  width: 100%;
-  max-width: 540px;
-  padding: 18px 18px clamp(36px, 4vw, 52px) var(--inset-left);
+  margin-right: calc(var(--edge) * -1);
 }
-/* Arch: a semicircle on top (50% of the width = 40% of a 4:5 height), soft corners below */
+.hero__panel {
+  position: absolute;
+  inset: 0;
+}
+.hero__band,
 .hero__photo {
-  aspect-ratio: 4 / 5;
-  border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg) var(--radius-lg);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 50%);
+}
+.hero__band {
+  left: 0;
+  background: var(--green-800);
 }
 .hero__photo {
-  position: relative;
+  left: var(--band);
   overflow: hidden;
   margin: 0;
   background: var(--green-50);
-  box-shadow: 0 40px 70px -40px rgba(20, 40, 12, 0.45);
 }
-/* A plain pale-green disc behind the photo */
-.hero__halo {
-  position: absolute;
-  z-index: -2;
-  top: 50%;
-  left: 54%;
-  width: 118%;
-  aspect-ratio: 1;
-  margin: -59% 0 0 -59%;
-  border-radius: 50%;
-  background: var(--green-50);
-  pointer-events: none;
-}
-
+/* Black and white; framed on the hands, the tablet's chart and the reports */
 .hero__photo img {
   display: block;
   width: 100%;
   height: 116%;
   margin-top: -12%;
   object-fit: cover;
-  object-position: 50% 30%;
-}
-/* Round inset photo */
-.hero__inset {
-  position: absolute;
-  z-index: 1;
-  top: 13%;
-  right: 0;
-  width: clamp(104px, 10vw, 140px);
-  aspect-ratio: 1;
-}
-.hero__inset img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 5px solid #fff;
-  box-shadow: 0 18px 34px -16px rgba(20, 40, 12, 0.45);
+  object-position: 50% 60%;
+  filter: grayscale(1) brightness(0.96);
 }
 
-/* Savings card: the logo's deep green with the figure in light green; pinned over the
-   photo's lower-left corner */
-.hero__save-wrap {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  bottom: 0;
-  width: min(320px, 70%);
-}
-.hero__save {
-  padding: 24px 26px 26px;
-  border-radius: var(--radius-lg);
-  background: var(--green-800);
-  color: #fff;
-  box-shadow:
-    0 2px 4px rgba(16, 36, 12, 0.12),
-    0 34px 56px -26px rgba(20, 50, 12, 0.6);
-}
-.hero__save-top {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
-.hero__save-before {
-  font-family: var(--font-label);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--green-300);
-}
-.hero__bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 44px;
-}
-.hero__bar {
-  width: 16px;
-  border-radius: 5px 5px 2px 2px;
-  transform-origin: bottom;
-}
-.hero__bar--before {
-  height: 100%;
-  border: 1.5px solid rgba(166, 217, 138, 0.75);
-}
-.hero__bar--after {
-  height: 45%;
-  background: var(--green-300);
-}
-.hero__save-figure {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.4rem, 5vw, 4.7rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--green-300);
-}
-.hero__save-after {
-  display: block;
-  margin-top: 12px;
-  font-size: 0.94rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-/* ---------- Highlights: one line, exactly as written, each phrase with its icon ---------- */
-.hero__highlights.container {
-  width: fit-content;
-  max-width: calc(100% - var(--gutter) * 2);
-}
+/* ---------- Highlights: in the banner under the short text, each phrase with its icon ---------- */
 .hero__highlights {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 10px clamp(24px, 3vw, 40px);
-  margin-top: clamp(44px, 5.5vw, 72px);
-  padding: 12px 30px 12px 14px;
-  border-radius: 999px;
-  background: var(--green-50);
-  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  gap: 12px clamp(18px, 2vw, 28px);
+  margin-bottom: 34px;
+  font-size: 0.98rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--text);
@@ -199,58 +112,61 @@
 .hero__hl {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   white-space: nowrap;
 }
 .hero__hl-icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--green-50);
   color: var(--green-800);
-  box-shadow: var(--shadow-sm);
 }
 
-/* Narrow desktops and tablets: photo column a little smaller */
-@media (max-width: 1100px) {
+/* Narrow desktops: a little more room for the text */
+@media (max-width: 1080px) {
   .hero__layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  }
-  .hero__save-wrap {
-    width: min(280px, 76%);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 }
-/* Phones and portrait tablets: text first, then the photo */
+/* Phones and portrait tablets: text first, then the photo across the full width with a
+   slanted top edge (the band shows along that slant) */
 @media (max-width: 860px) {
   .hero__layout {
     grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero__main {
+    padding-block: clamp(40px, 8vw, 64px) clamp(36px, 7vw, 52px);
   }
   .hero__visual {
-    --inset-left: 0px;
-    justify-self: center;
-    max-width: 480px;
-    padding: 18px 18px 64px 0;
+    --notch: clamp(44px, 9vw, 72px);
+    --band: 14px;
+    margin-left: calc(var(--edge) * -1);
   }
-  .hero__inset {
-    top: 10%;
-    width: 96px;
+  .hero__panel {
+    position: relative;
+    inset: auto;
+    height: clamp(360px, 88vw, 540px);
   }
-  .hero__save-wrap {
-    left: 14px;
-    width: min(300px, 80%);
+  .hero__band,
+  .hero__photo {
+    left: 0;
+    clip-path: polygon(0 var(--notch), 100% 0, 100% 100%, 0 100%);
+  }
+  .hero__photo {
+    top: var(--band);
   }
 }
 /* Small screens: the three phrases stack in a neat left-aligned column */
-@media (max-width: 760px) {
+@media (max-width: 560px) {
   .hero__highlights {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
-    padding: 16px 26px 16px 16px;
-    border-radius: 24px;
+    gap: 10px;
   }
 }
 @media (max-width: 640px) {
@@ -261,8 +177,5 @@
   .hero__cta {
     --bloom: 22;
     justify-content: space-between;
-  }
-  .hero__save {
-    padding: 20px 22px 22px;
   }
 }

@@ -1,0 +1,71 @@
+/*
+ * Running line: a sticky bar fixed to the very top of the screen, above the header, that stays
+ * in view while the page scrolls. A slim strip in the logo's deep green with white text, the
+ * figure and icon in light green. The track holds two identical halves and moves left by one
+ * half, so the loop is seamless.
+ */
+.ticker {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 110; /* above the header bar, which slides up beneath it */
+  display: flex;
+  align-items: center;
+  height: var(--ticker-h);
+  overflow: hidden;
+  background: var(--green-800);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.ticker__track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  animation: ticker-run 55s linear infinite;
+}
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+.ticker__group {
+  display: flex;
+  flex: none;
+}
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 72px;
+  white-space: nowrap;
+}
+.ticker__icon {
+  flex: none;
+  color: var(--green-300);
+}
+.ticker__figure {
+  font-weight: 700;
+  color: var(--green-300);
+}
+
+@keyframes ticker-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .ticker {
+    font-size: 0.82rem;
+  }
+  .ticker__item {
+    padding-right: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
+}
