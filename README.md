@@ -49,10 +49,30 @@ server; the browser never sees it.
 | --- | --- |
 | Fields, choices and messages | `closing` in `src/data/content.js` |
 | Checks in the browser and sending | `src/lib/submitEstimate.js` |
-| Server: the site, checks again, then calls Brevo | `server/server.js` |
+| The form's handler: checks again, spam limit, then calls Brevo | `server/contact.js` (shared by the two below) |
+| Node server: the site and `/api/contact` | `server/server.js` |
+| On **Vercel**: `/api/contact` as a Vercel Function | `api/contact.js` |
 | **Private** settings (live Brevo API key) | `.env`: **ignored by git**; `.env.example` lists every setting |
 
-**Deploying (a VPS, or a Node host such as Render, Railway or cPanel's "Setup Node.js App"):**
+**Deploying on Vercel** (the site is at milta-landing-page.vercel.app): Vercel builds the site
+from GitHub and serves `dist/` itself, and runs `api/contact.js` as the form's endpoint. The
+Node server is not used there. Once, in Vercel:
+
+1. Project, Settings, **Environment Variables**: add `BREVO_API_KEY` (the live key) and
+   `BREVO_CONTACT_TO_EMAILS` (who receives the enquiries, separated by commas), for
+   Production. `BREVO_SENDER_EMAIL`, `BREVO_CONTACT_TEMPLATE_ID` and `BREVO_CONTACT_TO_NAME` are
+   optional (defaults: info@miltafs.com, 11, Team). The key goes only here, never into git.
+2. **Redeploy** (Deployments, the latest one, Redeploy): new variables apply only to new
+   deployments.
+3. Send one test enquiry from the live page and check that it arrives.
+
+If it does not arrive, open the deployment's **Logs** in Vercel and look for "Brevo contact
+email send error". "unrecognised IP address" means Brevo's Authorised IPs list is on; Vercel's
+addresses change, so the list has to be turned off (Brevo, Security, Authorised IPs) for the
+form to send from Vercel. "BREVO_API_KEY or BREVO_CONTACT_TO_EMAILS is not set" means step 1 or 2
+is missing.
+
+**Deploying on a VPS, or a Node host such as Render, Railway or cPanel's "Setup Node.js App":**
 
 1. Copy the project to the server (without `node_modules`) and run `npm install` then
    `npm run build`.
