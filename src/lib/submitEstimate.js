@@ -55,12 +55,18 @@ export async function submitEstimate(v) {
         website: v.website || '', // hidden trap field: people leave it empty, spam bots fill it
       }),
     });
-  } catch {
+  } catch (err) {
+    console.error('Estimate form not sent: no answer from', ENDPOINT, err);
     throw new Error(closing.failed);
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.error || !data.success) {
-    throw new Error(data.error || closing.failed);
+    // Only the form's own server (server/server.js) writes messages for visitors, always as
+    // text. Anything else, such as a hosting service's own error object when /api/contact is
+    // not set up there, gets the general failure line; the details go to the browser console.
+    console.error('Estimate form not sent:', response.status, response.url, data);
+    const message = typeof data.error === 'string' && data.error.trim() ? data.error : closing.failed;
+    throw new Error(message);
   }
   return data;
 }
