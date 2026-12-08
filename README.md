@@ -111,13 +111,26 @@ Each section has its own look:
 5. **How It Works**: the heading centred over one white board on a pale-green panel. Three tabs
    head three columns, each a simple timeline; the chosen column is tinted and its markers light up
    one by one. On desktop all three show; on tablets and phones the tabs switch which column is shown
+   After the industry price picker, **For CPA and Accounting Firms**, set like it on a pale-green
+   panel, word for word from the content document: the heading, then one white board. At left
+   "What do you need help with?" (four tiles, two by two; the chosen one is outlined in deep green
+   and its circle ticks) and the Client accounts box (a number, starting at 10, with − and +
+   either side; it can also be typed in). At right, on pale green in the same board, the partner
+   plan they add up to ("Your partner plan: Payroll preparation for 26 clients"), changing as soon
+   as a choice does, then $12 per hour, the review line and three actions. On tablets and phones
+   the plan sits right under the choices, and on phones the tiles become rows. "Get My
+   Partner Estimate" and "Try One Client File Free" go to the estimate form with the plan written
+   in "Your requirement" (only when the visitor has not written there) and CPA Services chosen;
+   "Talk to My Account Manager" calls the US office. Below, two white panels: what we do for firms
+   (ticks) and how it works (plain markers, no numbers), one under the other on phones
+   (`cpaFirms` in `content.js`; `src/components/CpaFirms/`)
 6. **Pricing**: one rate sheet divided by hairlines. Bookkeeping, the service with a published
    rate, has the tall pale-green panel on the left with $12 set large; Catch-Up and Payroll (with
    its rate table) stack on the right; the note sits under the sheet. On tablets and phones the
    three panels stack in one column
 7. **Why Work With Us** and 8. **Data Security**: on a pale-green panel, at left the title, then a
-   white Data Security card (a shield that draws itself on, the title and text) and the "Get a Free
-   Estimate" button; at right the four reasons as staggered white cards in two columns (the left
+   white Data Security card (a shield that draws itself on, the title and text) and the "Start Free
+   Trial Task" button; at right the four reasons as staggered white cards in two columns (the left
    column set lower). One card is filled deep green with a light-green arrow, and the fill glides to
    whichever card is pointed at or tapped. On tablets the cards sit below the text; on phones in
    one column

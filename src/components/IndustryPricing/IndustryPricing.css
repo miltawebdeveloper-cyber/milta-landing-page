@@ -1,0 +1,346 @@
+/*
+ * Pick Your Industry: Fixed Price from $499
+ * Split editorial layout: left rail (headline + vertical industry selector),
+ * right card (selected industry services + highlighted "See Your Price Structure" CTA).
+ */
+.ind-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.ind-rail .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+/* ---------- Vertical industry selector rail ---------- */
+.ind-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ind-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.ind-tab__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ind-tab__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--green-50);
+  color: var(--green-800);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.ind-tab__chevron {
+  flex-shrink: 0;
+  opacity: 0.35;
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .ind-tab:hover:not(.is-active) {
+    border-color: var(--green-500);
+    background: var(--green-50);
+    transform: translateX(3px);
+  }
+  .ind-tab:hover:not(.is-active) .ind-tab__chevron {
+    opacity: 0.8;
+    transform: translateX(2px);
+  }
+}
+
+.ind-tab.is-active {
+  background: var(--green-800);
+  border-color: var(--green-800);
+  color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(29, 85, 18, 0.72);
+}
+
+.ind-tab.is-active .ind-tab__icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--green-300);
+}
+
+.ind-tab.is-active .ind-tab__chevron {
+  opacity: 1;
+  color: var(--green-300);
+  transform: translateX(2px);
+}
+
+/* ---------- Right stage & active industry card ---------- */
+.ind-stage {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+.ind-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--green-50);
+  border: 1px solid var(--green-200);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 3.6vw, 46px);
+  box-shadow: var(--shadow-md);
+}
+
+.ind-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ind-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ind-card__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: var(--green-800);
+  color: #fff;
+}
+
+.ind-card__title {
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  color: var(--green-900);
+}
+
+/* ---------- Services list ---------- */
+.ind-card__list {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px;
+}
+
+.ind-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 14px;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ind-card__item:last-child {
+  border-bottom: 0;
+}
+
+.ind-card__check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--green-200);
+  color: var(--green-800);
+}
+
+/* ---------- Highlighted button under the services list ---------- */
+.ind-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Price Structure Popup Card ---------- */
+.ind-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 42, 11, 0.54);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ind-modal {
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.2vw, 34px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ind-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ind-modal__id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ind-modal__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--green-800);
+  color: #fff;
+}
+
+.ind-modal__title {
+  font-size: clamp(1.6rem, 2.4vw, 1.95rem);
+  color: var(--green-900);
+}
+
+.ind-modal__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .ind-modal__close:hover {
+    background: var(--green-50);
+    border-color: var(--green-500);
+    color: var(--green-900);
+  }
+}
+
+.ind-modal__price-box {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--green-50);
+  border: 1px solid var(--green-200);
+}
+
+.ind-modal__starting {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-800);
+  margin-bottom: 4px;
+}
+
+.ind-modal__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ind-modal__figure strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+}
+
+.ind-modal__summary {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .ind-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ind-stage {
+    position: static;
+  }
+  .ind-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ind-tab {
+    width: auto;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+  .ind-tab__icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+  }
+  .ind-tab__chevron {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ind-card__foot .btn {
+    width: 100%;
+  }
+}

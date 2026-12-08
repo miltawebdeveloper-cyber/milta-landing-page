@@ -412,6 +412,57 @@ body::after {
   background: var(--green-800);
   color: #fff;
 }
+/* Secondary: a white pill outlined in deep green, for a second choice under the main one.
+   On hover (or keyboard focus) a deep-green bloom fills it and the label turns white. */
+.btn--secondary {
+  background: var(--surface);
+  color: var(--green-900);
+  box-shadow: inset 0 0 0 1.5px var(--green-800);
+}
+.btn--secondary::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: var(--pad);
+  width: var(--badge);
+  height: var(--badge);
+  margin-top: calc(var(--badge) / -2);
+  border-radius: 50%;
+  background: var(--green-800);
+  transform: scale(1);
+  transition: transform 0.7s var(--ease-in-out);
+}
+.btn--secondary .btn__icon {
+  background: var(--green-800);
+  color: #fff;
+}
+@media (hover: hover) {
+  .btn--secondary:hover:not(:disabled) {
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .btn--secondary:hover:not(:disabled)::before {
+    transform: scale(var(--bloom));
+    transition-duration: 0.85s;
+  }
+  .btn--secondary:hover:not(:disabled) .btn__icon {
+    background: var(--green-300);
+    color: var(--green-900);
+    transform: rotate(45deg);
+  }
+}
+.btn--secondary:focus-visible:not(:disabled) {
+  color: #fff;
+}
+.btn--secondary:focus-visible:not(:disabled)::before {
+  transform: scale(var(--bloom));
+}
+.btn--secondary:focus-visible:not(:disabled) .btn__icon {
+  background: var(--green-300);
+  color: var(--green-900);
+}
+
 .btn:active:not(:disabled) {
   transform: translateY(0) scale(0.97);
   transition-duration: 0.2s;

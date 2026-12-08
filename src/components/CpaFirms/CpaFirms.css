@@ -1,0 +1,453 @@
+/*
+ * For CPA and Accounting Firms, on a pale-green panel and set like the industry picker:
+ * the heading, then one white board. At left "What do you need help with?" as four tiles
+ * (the chosen one outlined in deep green with a tick) and the Client accounts box (a
+ * number with − and + either side). At right, on pale green, the
+ * partner plan they add up to, the rate and the actions. Under the board two white
+ * panels: what we do for firms and how it works.
+ */
+
+/* ---------- The board ---------- */
+.cpa-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Questions ---------- */
+.cpa-choices {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(28px, 3vw, 40px);
+  padding: clamp(26px, 3.6vw, 48px);
+}
+.cpa-question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cpa-question__text {
+  display: block;
+  padding: 0;
+  margin-bottom: 16px;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* What do you need help with? Four tiles, two by two: the icon at top, the words below and
+   the tick in the top corner. On phones each tile is a row. */
+.cpa-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cpa-tile {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 128px;
+  padding: 18px 52px 18px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.cpa-tile__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--green-50);
+  color: var(--green-800);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.cpa-tile__label {
+  min-width: 0;
+}
+/* The tick: an empty circle, filled deep green once the tile is chosen */
+.cpa-tile__tick {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: #fff;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.cpa-tile__tick svg {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.35s var(--ease);
+}
+.cpa-tile.is-active {
+  border-color: var(--green-800);
+  background: var(--green-50);
+  box-shadow: inset 0 0 0 1px var(--green-800);
+}
+.cpa-tile.is-active .cpa-tile__icon {
+  background: var(--green-800);
+  color: #fff;
+}
+.cpa-tile.is-active .cpa-tile__tick {
+  background: var(--green-800);
+  border-color: var(--green-800);
+}
+.cpa-tile.is-active .cpa-tile__tick svg {
+  opacity: 1;
+  transform: none;
+}
+.cpa-tile:has(input:focus-visible) {
+  outline: 2px solid var(--green-800);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .cpa-tile:hover:not(.is-active) {
+    border-color: var(--green-500);
+    background: var(--surface-2);
+  }
+  .cpa-tile:hover:not(.is-active) .cpa-tile__tick {
+    border-color: var(--green-500);
+  }
+}
+
+/* Client accounts: the number in a box, with − and + either side */
+.cpa-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+.cpa-count__btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--green-800);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    opacity 0.3s var(--ease);
+}
+.cpa-count__btn:focus-visible {
+  outline: 2px solid var(--green-800);
+  outline-offset: 2px;
+}
+.cpa-count__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.cpa-count__input {
+  width: 4.5ch;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green-900);
+}
+.cpa-count__input:focus-visible {
+  outline: 2px solid var(--green-800);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .cpa-count__btn:hover:not(:disabled) {
+    background: var(--green-800);
+    color: #fff;
+  }
+}
+
+/* ---------- The partner plan ---------- */
+.cpa-result {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(26px, 3.6vw, 48px);
+  background: var(--green-50);
+}
+.cpa-result__title {
+  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+  line-height: 1.12;
+  color: var(--green-900);
+}
+.cpa-result__label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-800);
+}
+.cpa-result__plan {
+  display: block;
+  text-wrap: balance;
+}
+
+.cpa-result__price {
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+.cpa-result__rate {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.cpa-result__rate strong {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 4.6vw, 3.7rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--green-900);
+}
+.cpa-result__rate span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--green-900);
+}
+.cpa-result__rate-text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cpa-result__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.cpa-result__line svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green-800);
+}
+
+.cpa-result__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+/* Talk to My Account Manager: a plain link that calls the US office */
+.cpa-talk {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 4px 4px 4px 0;
+  border-radius: var(--radius-sm);
+}
+.cpa-talk:focus-visible {
+  outline: 2px solid var(--green-800);
+  outline-offset: 4px;
+}
+.cpa-talk__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--green-200);
+  color: var(--green-800);
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.cpa-talk__label {
+  font-weight: 600;
+  color: var(--green-900);
+  text-decoration: underline;
+  text-decoration-color: var(--line-leaf);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+@media (hover: hover) {
+  .cpa-talk:hover .cpa-talk__icon {
+    background: var(--green-800);
+    border-color: var(--green-800);
+    color: #fff;
+  }
+  .cpa-talk:hover .cpa-talk__label {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- What we do for firms + How it works ---------- */
+.cpa-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(16px, 2vw, 24px);
+}
+.cpa-panel {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(26px, 3.2vw, 40px);
+  box-shadow: var(--shadow-sm);
+}
+.cpa-panel__title {
+  font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+  color: var(--green-900);
+  margin-bottom: 18px;
+}
+
+.cpa-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line-soft);
+}
+.cpa-list__item:first-child {
+  padding-top: 4px;
+}
+.cpa-list__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.cpa-list__check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--green-50);
+  border: 1px solid var(--green-200);
+  color: var(--green-800);
+}
+
+/* The steps, top to bottom: a marker for each, joined to the next */
+.cpa-steps {
+  --node: 22px;
+  padding-top: 4px;
+}
+.cpa-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node) 1fr;
+  column-gap: 16px;
+  padding-bottom: 20px;
+}
+.cpa-step:last-child {
+  padding-bottom: 0;
+}
+.cpa-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--node) + 5px);
+  bottom: 5px;
+  left: calc(var(--node) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--green-200);
+}
+.cpa-step__node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid var(--green-800);
+  background: var(--surface);
+}
+.cpa-step__node::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green-800);
+}
+.cpa-step__text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- Responsive ---------- */
+/* Tablets and phones: the plan sits right under the choices, in the same board */
+@media (max-width: 900px) {
+  .cpa-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .cpa-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Phones: the tiles become one column of rows */
+@media (max-width: 560px) {
+  .cpa-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .cpa-tile {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: 64px;
+    padding: 12px 50px 12px 14px;
+  }
+  .cpa-tile__tick {
+    top: 50%;
+    right: 14px;
+    margin-top: -11px;
+  }
+  .cpa-tile__icon {
+    width: 36px;
+    height: 36px;
+  }
+}

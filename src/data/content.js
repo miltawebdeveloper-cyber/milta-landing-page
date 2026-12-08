@@ -158,6 +158,156 @@ export const howItWorks = {
   ],
 };
 
+/* 5b. Pick Your Industry: Fixed Price from $499 */
+export const industryPricing = {
+  title: 'Your Industry.\n*Your Fixed Price.*',
+  subheadline:
+    'Tap your industry to see the services we handle for it and your price structure, starting at $499. No hourly guesswork.',
+  button: 'See Your Price Structure',
+  price: '$499',
+  industries: [
+    {
+      key: 'manufacturing',
+      name: 'Manufacturing',
+      services: [
+        'Vendor and supplier bill processing',
+        'Inventory purchases and cost of goods tracking',
+        'Customer invoicing and receivables follow-up',
+        'Cost reports by product line or job',
+        'Bank and credit card reconciliation',
+        'Monthly profit and loss statement and balance sheet',
+        'Payroll for plant and office staff, with filing dates tracked',
+      ],
+    },
+    {
+      key: 'healthcare',
+      name: 'Healthcare',
+      services: [
+        'Patient payment and insurance payout reconciliation',
+        'Supplier and equipment bill processing',
+        'Payroll for clinical and front-desk staff, including shift-based pay runs',
+        'Monthly profit and loss by location or provider',
+        'Bank and credit card reconciliation',
+        'Clean financial statements your CPA can use',
+      ],
+    },
+    {
+      key: 'retail-ecommerce',
+      name: 'Retail and E-commerce',
+      services: [
+        'Reconciliation of sales channel and payment platform payouts to your bank',
+        'Fees, refunds and chargebacks categorized correctly',
+        'Inventory purchases and cost of goods tracking',
+        'Monthly profit and loss with a margin view',
+        'Bank and credit card reconciliation',
+        'Payroll for store and warehouse staff',
+      ],
+    },
+    {
+      key: 'construction',
+      name: 'Construction',
+      services: [
+        'Job-wise cost tracking',
+        'Subcontractor and supplier bill processing',
+        'Progress billing and receivables follow-up',
+        'Crew payroll, pay stubs and payroll reports',
+        'Bank and credit card reconciliation',
+        'Monthly profit and loss by job',
+      ],
+    },
+    {
+      key: 'real-estate',
+      name: 'Real Estate',
+      services: [
+        'Rent and deposit tracking per property',
+        'Income and expense reports per property',
+        'Vendor and maintenance bill processing',
+        'Bank and credit card reconciliation',
+        'Monthly profit and loss statement and balance sheet',
+        'Payroll for property staff',
+      ],
+    },
+    {
+      key: 'agencies',
+      name: 'Agencies',
+      services: [
+        'Client billing and retainer tracking',
+        'Contractor and freelancer payments',
+        'Profit view per client or project',
+        'Expense categorization and reconciliation',
+        'Monthly profit and loss statement and balance sheet',
+        'Payroll for your core team',
+      ],
+    },
+    {
+      key: 'transport-logistics',
+      name: 'Transport and Logistics',
+      services: [
+        'Fuel, maintenance and vehicle expense tracking',
+        'Driver pay and payroll',
+        'Income tracking per route or per load',
+        'Carrier and vendor bill processing, receivables follow-up',
+        'Bank and credit card reconciliation',
+        'Monthly profit and loss statement and balance sheet',
+      ],
+    },
+  ],
+};
+
+/* 5c. For CPA and Accounting Firms, word for word from the content document. The result
+   card's headline reads "Your partner plan: {Need} for {Client accounts} clients": {Need} is
+   the chosen answer to "What do you need help with?" and {Client accounts} the number typed
+   in the Client accounts box (it starts at `accounts.start`). */
+export const cpaFirms = {
+  eyebrow: 'For CPA and Accounting Firms',
+  title: 'Extra Hands for Your Clients’ *Books and Payroll*',
+  subheadline:
+    'A dedicated offshore team that works under your review. Your standards, your client relationship. $12 per hour.',
+  needQuestion: 'What do you need help with?',
+  needs: [
+    { key: 'bookkeeping', label: 'Monthly bookkeeping for clients' },
+    { key: 'catchup', label: 'Catch-up and cleanup before tax season' },
+    { key: 'payroll', label: 'Payroll preparation' },
+    { key: 'mix', label: 'A mix of these' },
+  ],
+  accounts: { label: 'Client accounts', start: 10, min: 1, max: 999 },
+  result: {
+    label: 'Your partner plan:',
+    plan: '{Need} for {Client accounts} clients',
+    // Reads as "$12 per hour. Same careful standard on every hour."
+    price: '$12',
+    unit: 'per hour.',
+    priceText: 'Same careful standard on every hour.',
+    line: 'Estimate after a free review. You approve all work before it reaches your client.',
+    // The first two open the estimate form with the plan filled in; the third calls the US
+    // office (the number in the footer).
+    buttons: {
+      estimate: 'Get My Partner Estimate',
+      trial: 'Try One Client File Free',
+      talk: 'Talk to My Account Manager',
+    },
+  },
+  services: {
+    title: 'What we do for firms',
+    items: [
+      'Monthly bookkeeping and reconciliations for your clients',
+      'Catch-up and cleanup so files are ready for tax work',
+      'Payroll preparation, with you reviewing and approving',
+      'Financial statements ready for your review',
+    ],
+  },
+  steps: {
+    title: 'How it works',
+    items: [
+      'Tell us your client load and the work you want to hand over.',
+      'Free review of one client file.',
+      'Agree on the scope and estimated hours.',
+      'Secure access setup and onboarding with a named account manager.',
+      'We deliver monthly; you review before anything goes to your client.',
+    ],
+  },
+};
+
 /* 6. Pricing */
 export const pricing = {
   title: 'Pricing',

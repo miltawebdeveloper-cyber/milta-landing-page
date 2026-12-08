@@ -12,6 +12,8 @@ import VideoSection from './components/VideoSection/VideoSection';
 import ProblemSolution from './components/ProblemSolution/ProblemSolution';
 import Services from './components/Services/Services';
 import HowItWorks from './components/HowItWorks/HowItWorks';
+import IndustryPricing from './components/IndustryPricing/IndustryPricing';
+import CpaFirms from './components/CpaFirms/CpaFirms';
 import Pricing from './components/Pricing/Pricing';
 import WhyUs from './components/WhyUs/WhyUs';
 import Faq from './components/Faq/Faq';
@@ -70,6 +72,8 @@ export default function App() {
           <ProblemSolution />
           <Services />
           <HowItWorks />
+          <IndustryPricing />
+          <CpaFirms />
           <Pricing />
           <WhyUs />
           <Faq />
