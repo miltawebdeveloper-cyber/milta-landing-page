@@ -102,8 +102,25 @@ async function sendBrevoContactEmail(brevo, form) {
 const FAILED = 'Could not deliver your message. Please try again.';
 
 /**
+ * A short code saying why the email was not sent, added to the failure reply as `reason` so
+ * the cause shows in the browser console (and in the host's logs). It names the problem
+ * only, never a key, an address or Brevo's own message.
+ */
+function brevoReason(err) {
+  const m = String(err?.message || '');
+  if (err?.name === 'TimeoutError' || /timed? ?out|aborted/i.test(m)) return 'brevo-no-answer';
+  if (/IP address/i.test(m)) return 'brevo-ip-not-authorised';
+  if (/key not found|api[- ]?key/i.test(m)) return 'brevo-key-rejected';
+  if (/sender/i.test(m)) return 'brevo-sender-not-verified';
+  if (/template/i.test(m)) return 'brevo-template-problem';
+  const status = m.match(/Brevo API Error: (\d{3})/)?.[1];
+  return status ? `brevo-${status}` : 'brevo-unreachable';
+}
+
+/**
  * Handles one enquiry: `body` is the form's JSON, `ip` the visitor's address. Returns the
- * reply to send, { status, body }: { success: true }, or { error: '<text for the visitor>' }.
+ * reply to send, { status, body }: { success: true }, or { error: '<text for the visitor>' },
+ * with a `reason` code as well when the email could not be sent.
  */
 export async function processContact(body, ip) {
   if (rateLimited(ip)) {
@@ -128,9 +145,10 @@ export async function processContact(body, ip) {
   if (problem) return { status: 400, body: { error: problem } };
 
   const brevo = brevoSettings();
-  if (!brevo.apiKey || !brevo.to.length) {
-    console.error('Contact form: BREVO_API_KEY or BREVO_CONTACT_TO_EMAILS is not set.');
-    return { status: 500, body: { error: FAILED } };
+  const missing = [!brevo.apiKey && 'BREVO_API_KEY', !brevo.to.length && 'BREVO_CONTACT_TO_EMAILS'].filter(Boolean);
+  if (missing.length) {
+    console.error(`Contact form: ${missing.join(' and ')} not set.`);
+    return { status: 500, body: { error: FAILED, reason: `settings-missing: ${missing.join(', ')}` } };
   }
 
   try {
@@ -140,6 +158,6 @@ export async function processContact(body, ip) {
   } catch (err) {
     // The email is the only record of the enquiry, so a failed send must not report success.
     console.error('Brevo contact email send error:', err.message);
-    return { status: 500, body: { error: FAILED } };
+    return { status: 500, body: { error: FAILED, reason: brevoReason(err) } };
   }
 }

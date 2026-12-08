@@ -66,8 +66,11 @@ Node server is not used there. Once, in Vercel:
    deployments.
 3. Send one test enquiry from the live page and check that it arrives.
 
-If it does not arrive, open the deployment's **Logs** in Vercel and look for "Brevo contact
-email send error". "unrecognised IP address" means Brevo's Authorised IPs list is on; Vercel's
+If it does not arrive, the browser console (F12) shows a line "Estimate form not sent: 500"
+followed by a reason: `settings-missing: …` (those variables are not set, or not redeployed
+since), `brevo-ip-not-authorised`, `brevo-key-rejected`, `brevo-sender-not-verified`,
+`brevo-template-problem`, `brevo-no-answer` or `brevo-unreachable`. The deployment's **Logs** in
+Vercel have the full line, starting "Brevo contact email send error". "unrecognised IP address" means Brevo's Authorised IPs list is on; Vercel's
 addresses change, so the list has to be turned off (Brevo, Security, Authorised IPs) for the
 form to send from Vercel. "BREVO_API_KEY or BREVO_CONTACT_TO_EMAILS is not set" means step 1 or 2
 is missing.

@@ -65,7 +65,8 @@ export async function submitEstimate(v) {
     // Only the form's own server (server/server.js) writes messages for visitors, always as
     // text. Anything else, such as a hosting service's own error object when /api/contact is
     // not set up there, gets the general failure line; the details go to the browser console.
-    console.error('Estimate form not sent:', response.status, response.url, data);
+    // e.g. "Estimate form not sent: 500 settings-missing: BREVO_API_KEY https://…/api/contact"
+    console.error('Estimate form not sent:', response.status, data.reason || '', response.url, data);
     const message = typeof data.error === 'string' && data.error.trim() ? data.error : closing.failed;
     throw new Error(message);
   }
