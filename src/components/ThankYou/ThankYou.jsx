@@ -30,11 +30,6 @@ export default function ThankYou({ ready }) {
           transition={{ duration: 0.8, ease: EASE }}
           aria-hidden="true"
         >
-          <span className="thanks__backdrop">
-            <span />
-            <span />
-            <span />
-          </span>
           <span className="thanks__pulse" />
           <motion.svg viewBox="0 0 96 96" initial="hidden" animate={ready ? 'show' : 'hidden'}>
             <motion.circle

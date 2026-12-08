@@ -110,7 +110,7 @@
   background: var(--green-800);
   color: #fff;
   box-shadow:
-    0 0 0 8px var(--champagne),
+    0 0 0 8px var(--green-300),
     0 22px 40px -16px rgba(29, 85, 18, 0.7);
   transition:
     transform 0.5s var(--ease),
@@ -131,7 +131,7 @@
   inset: -8px;
   z-index: -1;
   border-radius: 50%;
-  background: var(--champagne);
+  background: var(--green-300);
   animation: pulse-ring 2.8s var(--ease) infinite;
 }
 .vframe__pulse--late {

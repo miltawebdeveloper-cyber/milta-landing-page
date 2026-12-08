@@ -1,4 +1,5 @@
-/* 09 · FAQ: oversized title pinned at left, ruled numbered questions at right */
+/* FAQ: a large title pinned at left, the questions at right; the open one sits on a soft
+   pale-green panel */
 .faq__grid {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
@@ -11,17 +12,23 @@
 }
 .faq__title {
   font-size: clamp(5.5rem, 13vw, 11.5rem);
-  font-weight: 300;
   line-height: 0.82;
   letter-spacing: -0.03em;
   color: var(--green-900);
 }
 
-.faq__list {
-  border-top: 1.5px solid var(--text);
-}
 .faq__item {
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  transition:
+    background-color 0.45s var(--ease),
+    border-radius 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+}
+.faq__item.is-open {
+  border-radius: 18px;
+  border-bottom-color: transparent;
+  background: var(--green-50);
 }
 .faq__item h3 {
   font-family: var(--font-body);
@@ -33,7 +40,7 @@
   align-items: center;
   gap: 20px;
   width: 100%;
-  padding: 26px 4px;
+  padding: 26px 14px 26px 20px;
   text-align: left;
 }
 .faq__q {
@@ -45,7 +52,6 @@
   color: var(--text);
   transition: color 0.4s var(--ease);
 }
-.faq__question:hover .faq__q,
 .faq__item.is-open .faq__q {
   color: var(--green-800);
 }
@@ -53,23 +59,28 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: 1px solid var(--line-strong);
+  background: var(--green-50);
   color: var(--green-800);
   transition:
-    transform 0.5s var(--ease),
+    transform 0.6s var(--ease),
     background-color 0.4s var(--ease),
-    border-color 0.4s var(--ease),
     color 0.4s var(--ease);
 }
-.faq__question:hover .faq__icon {
-  border-color: var(--green-800);
+@media (hover: hover) {
+  .faq__question:hover .faq__q {
+    color: var(--green-800);
+  }
+  .faq__question:hover .faq__icon {
+    background: var(--green-300);
+    color: var(--green-900);
+  }
 }
-.faq__item.is-open .faq__icon {
+.faq__item.is-open .faq__icon,
+.faq__item.is-open .faq__question:hover .faq__icon {
   transform: rotate(135deg);
-  border-color: var(--green-800);
   background: var(--green-800);
   color: #fff;
 }
@@ -81,7 +92,7 @@
   flex-direction: column;
   gap: 16px;
   max-width: 680px;
-  padding: 0 64px 30px 64px;
+  padding: 0 76px 30px 20px;
   font-size: 1.02rem;
   line-height: 1.68;
   color: var(--muted);
@@ -93,9 +104,8 @@
 }
 .faq__tools li {
   padding: 6px 13px;
-  border-radius: 8px;
-  border: 1px solid var(--green-200);
-  background: var(--green-50);
+  border-radius: 999px;
+  background: var(--surface);
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--green-900);
@@ -104,8 +114,8 @@
   margin-bottom: 10px;
   font-family: var(--font-label);
   font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--green-800);
 }
@@ -125,46 +135,13 @@
 @media (max-width: 520px) {
   .faq__question {
     gap: 14px;
-    padding: 20px 0;
+    padding: 20px 10px 20px 14px;
   }
   .faq__icon {
     width: 34px;
     height: 34px;
   }
   .faq__answer-inner {
-    padding: 0 0 24px 44px;
-  }
-}
-
-/* ---------- Identity: an editorial index ----------
-   The open question rests on a soft green leaf. */
-.faq__item {
-  border-radius: 0;
-  transition:
-    background-color 0.45s var(--ease),
-    border-radius 0.45s var(--ease);
-}
-.faq__item.is-open {
-  border-radius: 18px;
-  border-bottom-color: transparent;
-  background: var(--green-50);
-}
-.faq__question {
-  padding-inline: 14px;
-}
-.faq__answer-inner {
-  padding-left: 14px;
-  padding-right: 74px;
-}
-.faq__tools li {
-  background: var(--surface);
-}
-@media (max-width: 520px) {
-  .faq__question {
-    padding-inline: 10px;
-  }
-  .faq__answer-inner {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding: 0 10px 24px 14px;
   }
 }

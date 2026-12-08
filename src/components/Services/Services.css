@@ -1,4 +1,7 @@
-/* 04 · Our Services: three flat-colour cards that pin and stack as the page scrolls */
+/*
+ * Our Services: three clean cards that pin and stack as the page scrolls, then the call
+ * to action. White, pale green and light-green tint give the stack its depth.
+ */
 .stack {
   display: flex;
   flex-direction: column;
@@ -15,20 +18,20 @@
   min-height: clamp(320px, 42vh, 400px);
   padding: clamp(28px, 4vw, 52px);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   transform-origin: 50% 0;
-  box-shadow: 0 -10px 30px -22px rgba(20, 40, 12, 0.35);
+  box-shadow:
+    0 -10px 30px -22px rgba(20, 40, 12, 0.3),
+    0 30px 50px -40px rgba(20, 40, 12, 0.28);
 }
 .svc--1 {
   background: var(--surface);
 }
 .svc--2 {
-  background: var(--bg-tint);
-  border-color: rgba(44, 112, 27, 0.16);
+  background: var(--green-50);
 }
 .svc--3 {
-  background: var(--champagne-100);
-  border-color: rgba(184, 147, 79, 0.45);
+  background: var(--green-100);
 }
 
 .svc__meta {
@@ -45,22 +48,24 @@
 .svc__icon {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 16px;
   background: var(--green-800);
   color: #fff;
+  transition:
+    transform 0.6s var(--ease),
+    background-color 0.4s var(--ease);
 }
 .svc__title {
-  font-size: clamp(2.35rem, 4.1vw, 3.6rem);
-  line-height: 1;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 4.3vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   color: var(--green-900);
 }
 
 .svc__list {
   align-self: end;
-  border-top: 1px solid var(--line-strong);
 }
 .svc__list li {
   display: flex;
@@ -72,6 +77,12 @@
   line-height: 1.55;
   color: #2d3a30;
 }
+.svc__list li:last-child {
+  border-bottom: 0;
+}
+.svc__list li > span:last-child {
+  transition: transform 0.5s var(--ease);
+}
 .svc__check {
   flex-shrink: 0;
   display: grid;
@@ -80,14 +91,35 @@
   height: 22px;
   margin-top: 1px;
   border-radius: 50%;
-  border: 1.5px solid var(--green-800);
+  background: var(--green-100);
   color: var(--green-800);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.svc--2 .svc__check,
+.svc--3 .svc__check {
+  background: var(--surface);
 }
 
 .services__cta {
   display: flex;
   justify-content: center;
   margin-top: clamp(44px, 6vw, 72px);
+}
+
+@media (hover: hover) {
+  .svc:hover .svc__icon {
+    transform: rotate(-6deg) scale(1.05);
+    background: var(--green-900);
+  }
+  .svc__list li:hover .svc__check {
+    background: var(--green-800);
+    color: #fff;
+  }
+  .svc__list li:hover > span:last-child {
+    transform: translateX(4px);
+  }
 }
 
 @media (max-width: 860px) {
@@ -122,43 +154,4 @@
   .stack__item {
     position: static;
   }
-}
-
-/* Hover polish */
-.svc__icon {
-  transition:
-    transform 0.6s var(--ease),
-    background-color 0.4s var(--ease);
-}
-.svc__check {
-  transition:
-    background-color 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-@media (hover: hover) {
-  .svc:hover .svc__icon {
-    transform: rotate(-8deg) scale(1.08);
-    background: var(--green-900);
-  }
-  .svc__list li:hover .svc__check {
-    background: var(--green-800);
-    color: #fff;
-  }
-}
-
-/* ---------- Identity: folio cards with a hairline mat set inside the edge ---------- */
-.svc {
-  --mat: clamp(8px, 1vw, 12px);
-  position: relative;
-}
-.svc::after {
-  content: '';
-  position: absolute;
-  inset: var(--mat);
-  border: 1px solid rgba(44, 112, 27, 0.14);
-  border-radius: calc(var(--radius-xl) - var(--mat));
-  pointer-events: none;
-}
-.svc--3::after {
-  border-color: rgba(134, 103, 43, 0.35);
 }

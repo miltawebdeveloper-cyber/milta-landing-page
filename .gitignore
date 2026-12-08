@@ -2,3 +2,8 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# Private settings (live Brevo API key): never commit
+.env
+.env.*
+!.env.example

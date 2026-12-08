@@ -1,22 +1,24 @@
-/* 03 · Problem → Solution: a ruled ledger. Problems get struck out, fixes get entered. */
+/*
+ * Problem → Solution: a clean two-column table on a white card, set on the pale-green
+ * band. Each problem is struck through once it scrolls in, an arrow points to the fix,
+ * and the fix's tick lands with a small settle.
+ */
 .ps__ledger {
   --ps-pad: clamp(24px, 3vw, 40px);
   --ps-cols: minmax(0, 1fr) 72px minmax(0, 1.12fr);
   position: relative;
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--shadow-md);
   overflow: hidden;
+  box-shadow: var(--shadow-md);
 }
-/* The solution column is shaded like a highlighted ledger column */
+/* The solution column is lightly shaded */
 .ps__ledger::before {
   content: '';
   position: absolute;
   inset: 0 0 0 auto;
   width: calc((100% - var(--ps-pad) - 72px) * 1.12 / 2.12);
   background: var(--green-50);
-  border-left: 1px solid var(--green-200);
 }
 .ps__header,
 .ps__row {
@@ -27,16 +29,16 @@
 }
 .ps__header {
   align-items: center;
-  height: 52px;
-  border-bottom: 1px solid var(--line-strong);
+  height: 56px;
+  border-bottom: 1px solid var(--line);
 }
 .ps__label {
   font-family: var(--font-label);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--muted-2);
 }
 .ps__label--solution {
   padding-left: 46px;
@@ -45,10 +47,11 @@
 
 .ps__row {
   align-items: start;
-  padding-block: clamp(22px, 2.6vw, 30px);
+  padding-block: clamp(24px, 2.8vw, 32px);
+  transition: background-color 0.4s var(--ease);
 }
 .ps__row + .ps__row {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-soft);
 }
 .ps__problem p,
 .ps__solution p {
@@ -67,7 +70,7 @@
   transition: text-decoration-color 0.9s var(--ease) 0.15s;
 }
 .ps__row.is-in .ps__strike {
-  text-decoration-color: rgba(44, 112, 27, 0.5);
+  text-decoration-color: rgba(44, 112, 27, 0.45);
 }
 
 .ps__arrow {
@@ -122,10 +125,25 @@
   border-radius: 50%;
   background: var(--green-800);
   color: #fff;
+  opacity: 0;
+  transform: scale(1.4);
+  transition:
+    opacity 0.35s var(--ease) 0.75s,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s;
+}
+.ps__row.is-in .ps__check {
+  opacity: 1;
+  transform: none;
 }
 /* The per-row labels replace the column headings once the columns stack */
 .ps__tag {
   display: none;
+}
+
+@media (hover: hover) {
+  .ps__row:hover {
+    background-color: rgba(166, 217, 138, 0.1);
+  }
 }
 
 @media (max-width: 860px) {
@@ -138,7 +156,7 @@
     padding: 0;
   }
   .ps__row + .ps__row {
-    border-top: 1px solid var(--line-strong);
+    border-top: 1px solid var(--line);
   }
   .ps__problem {
     padding: 20px 20px 18px;
@@ -149,15 +167,14 @@
   .ps__solution {
     padding: 18px 20px 22px;
     background: var(--green-50);
-    border-top: 1px dashed var(--green-300);
   }
   .ps__tag {
     display: block;
     margin-bottom: 6px;
     font-family: var(--font-label);
     font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted-2);
   }
@@ -167,57 +184,5 @@
   .ps__problem p,
   .ps__solution p {
     font-size: 0.97rem;
-  }
-}
-
-/* Hover: a margin bar marks the row being read */
-.ps__row::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 3px;
-  border-radius: 0 3px 3px 0;
-  background: var(--green-800);
-  transform: scaleY(0);
-  transition: transform 0.45s var(--ease);
-}
-.ps__check {
-  transition: transform 0.45s var(--ease);
-}
-@media (hover: hover) {
-  .ps__row:hover::after {
-    transform: scaleY(1);
-  }
-  .ps__row:hover .ps__check {
-    transform: scale(1.12);
-  }
-}
-
-/* ---------- Identity: a stack of ledger sheets ----------
-   Two offset sheets peek out behind the ledger, and the header is closed with an
-   accounting double rule. This is the only section on the pale-green band. */
-.ps__ledger {
-  border-radius: 12px;
-  box-shadow:
-    0 1px 2px rgba(20, 40, 12, 0.05),
-    7px 7px 0 -1px #fdfbf6,
-    7px 7px 0 0 rgba(20, 36, 14, 0.13),
-    14px 14px 0 -1px #f5f1e7,
-    14px 14px 0 0 rgba(20, 36, 14, 0.08),
-    0 44px 64px -44px rgba(20, 40, 12, 0.32);
-}
-.ps__header {
-  border-bottom: 3px double rgba(44, 112, 27, 0.55);
-}
-@media (max-width: 640px) {
-  .ps__ledger {
-    box-shadow:
-      0 1px 2px rgba(20, 40, 12, 0.05),
-      5px 5px 0 -1px #fdfbf6,
-      5px 5px 0 0 rgba(20, 36, 14, 0.13),
-      10px 10px 0 -1px #f5f1e7,
-      10px 10px 0 0 rgba(20, 36, 14, 0.08);
   }
 }

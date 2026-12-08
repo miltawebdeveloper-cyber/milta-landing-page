@@ -1,4 +1,7 @@
-/* 01 · Hero: headline at left; arch-framed photo, round inset and savings card at right */
+/*
+ * Hero: the headline at left; at right the arch-framed photo on a plain pale-green disc,
+ * with the round inset photo and the savings line on a deep-green card.
+ */
 .hero {
   position: relative;
   isolation: isolate;
@@ -17,30 +20,27 @@
   gap: clamp(36px, 5vw, 80px);
 }
 .hero__title {
-  font-size: clamp(3rem, 5.6vw, 5.4rem);
+  font-size: clamp(3rem, 5.7vw, 5.5rem);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.015em;
+  line-height: 0.96;
+  letter-spacing: -0.022em;
 }
 .hero__title .anim-heading__line {
   text-wrap: balance;
 }
 .hero__subtitle {
   max-width: 540px;
-  margin: 28px 0 38px;
+  margin: 30px 0 40px;
   color: var(--muted);
   font-size: clamp(1.04rem, 1.4vw, 1.2rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
 .hero__cta {
-  height: 60px;
-  padding-left: 28px;
+  --h: 62px;
+  --badge: 48px;
+  --pad: 7px;
   font-size: 1rem;
-}
-.hero__cta .btn__icon {
-  width: 44px;
-  height: 44px;
 }
 
 /* ---------- Visual: arch photo + inset + savings card ---------- */
@@ -54,8 +54,7 @@
   padding: 18px 18px clamp(36px, 4vw, 52px) var(--inset-left);
 }
 /* Arch: a semicircle on top (50% of the width = 40% of a 4:5 height), soft corners below */
-.hero__photo,
-.hero__arch-line {
+.hero__photo {
   aspect-ratio: 4 / 5;
   border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg) var(--radius-lg);
 }
@@ -63,9 +62,10 @@
   position: relative;
   overflow: hidden;
   margin: 0;
-  background: var(--champagne-50);
+  background: var(--green-50);
+  box-shadow: 0 40px 70px -40px rgba(20, 40, 12, 0.45);
 }
-/* A soft champagne disc with a fine gold ring, set behind the arch */
+/* A plain pale-green disc behind the photo */
 .hero__halo {
   position: absolute;
   z-index: -2;
@@ -75,12 +75,10 @@
   aspect-ratio: 1;
   margin: -59% 0 0 -59%;
   border-radius: 50%;
-  background: var(--champagne-50);
-  box-shadow:
-    inset 0 0 0 1px rgba(184, 147, 79, 0.28),
-    0 0 0 28px rgba(247, 242, 230, 0.45);
+  background: var(--green-50);
   pointer-events: none;
 }
+
 .hero__photo img {
   display: block;
   width: 100%;
@@ -89,16 +87,7 @@
   object-fit: cover;
   object-position: 50% 30%;
 }
-.hero__arch-line {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  width: calc(100% - var(--inset-left) - 18px);
-  border: 1.5px solid var(--gold);
-}
-
-/* Round inset photo with a slowly turning dashed ring */
+/* Round inset photo */
 .hero__inset {
   position: absolute;
   z-index: 1;
@@ -115,15 +104,9 @@
   border: 5px solid #fff;
   box-shadow: 0 18px 34px -16px rgba(20, 40, 12, 0.45);
 }
-.hero__inset-ring {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  border: 1.5px dashed var(--gold);
-  animation: spin 40s linear infinite;
-}
 
-/* Savings card: solid champagne, pinned over the photo's lower-left corner */
+/* Savings card: the logo's deep green with the figure in light green; pinned over the
+   photo's lower-left corner */
 .hero__save-wrap {
   position: absolute;
   z-index: 2;
@@ -132,14 +115,13 @@
   width: min(320px, 70%);
 }
 .hero__save {
-  padding: 22px 24px 24px;
+  padding: 24px 26px 26px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(184, 147, 79, 0.45);
-  background: var(--champagne);
-  color: var(--green-900);
+  background: var(--green-800);
+  color: #fff;
   box-shadow:
-    inset 0 0 0 5px rgba(255, 255, 255, 0.35),
-    0 30px 50px -28px rgba(70, 52, 16, 0.5);
+    0 2px 4px rgba(16, 36, 12, 0.12),
+    0 34px 56px -26px rgba(20, 50, 12, 0.6);
 }
 .hero__save-top {
   display: flex;
@@ -149,10 +131,11 @@
 }
 .hero__save-before {
   font-family: var(--font-label);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--green-300);
 }
 .hero__bars {
   display: flex;
@@ -161,17 +144,17 @@
   height: 44px;
 }
 .hero__bar {
-  width: 18px;
+  width: 16px;
   border-radius: 5px 5px 2px 2px;
   transform-origin: bottom;
 }
 .hero__bar--before {
   height: 100%;
-  border: 1.5px solid var(--green-800);
+  border: 1.5px solid rgba(166, 217, 138, 0.75);
 }
 .hero__bar--after {
   height: 45%;
-  background: var(--green-800);
+  background: var(--green-300);
 }
 .hero__save-figure {
   display: block;
@@ -182,34 +165,53 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   font-variant-numeric: lining-nums tabular-nums;
+  color: var(--green-300);
 }
 .hero__save-after {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 0.94rem;
   font-weight: 500;
   line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-/* ---------- Highlights: one ruled line, exactly as written ---------- */
+/* ---------- Highlights: one line, exactly as written, each phrase with its icon ---------- */
+.hero__highlights.container {
+  width: fit-content;
+  max-width: calc(100% - var(--gutter) * 2);
+}
 .hero__highlights {
-  margin-top: clamp(40px, 5vw, 64px);
-  padding-block: 22px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px clamp(24px, 3vw, 40px);
+  margin-top: clamp(44px, 5.5vw, 72px);
+  padding: 12px 30px 12px 14px;
+  border-radius: 999px;
+  background: var(--green-50);
   font-size: clamp(1rem, 1.3vw, 1.1rem);
   font-weight: 500;
-  line-height: 1.6;
-  text-align: center;
-  text-wrap: balance;
+  line-height: 1.4;
+  color: var(--text);
 }
 .hero__hl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   white-space: nowrap;
 }
-.hero__hl-sep {
-  padding-inline: 0.45em;
-  font-weight: 700;
-  color: var(--gold);
+.hero__hl-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green-800);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Narrow desktops and tablets: photo column a little smaller */
@@ -241,21 +243,26 @@
     width: min(300px, 80%);
   }
 }
+/* Small screens: the three phrases stack in a neat left-aligned column */
 @media (max-width: 760px) {
   .hero__highlights {
-    padding-block: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 26px 16px 16px;
+    border-radius: 24px;
   }
 }
 @media (max-width: 640px) {
   .hero__cta,
-  .hero__cta-wrap,
-  .hero__magnet {
+  .hero__cta-wrap {
     width: 100%;
   }
   .hero__cta {
+    --bloom: 22;
     justify-content: space-between;
   }
   .hero__save {
-    padding: 18px 20px 20px;
+    padding: 20px 22px 22px;
   }
 }

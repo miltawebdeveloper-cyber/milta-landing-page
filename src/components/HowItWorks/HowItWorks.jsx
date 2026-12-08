@@ -84,13 +84,6 @@ export default function HowItWorks() {
                     onClick={() => setActive(i)}
                     onKeyDown={(e) => onTabKey(e, i)}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="how-tab-bar"
-                        className="how__tab-bar"
-                        transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-                      />
-                    )}
                     <span className="how__tab-icon" aria-hidden="true">
                       <Icon size={20} strokeWidth={1.75} />
                     </span>

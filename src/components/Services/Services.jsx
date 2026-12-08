@@ -3,8 +3,8 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { Check } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
-import Magnetic from '../ui/Magnetic';
 import BtnArrow from '../ui/BtnArrow';
+import BtnLabel from '../ui/BtnLabel';
 import Text from '../ui/Text';
 import { SERVICE_ICONS } from '../ui/serviceIcons';
 import { services } from '../../data/content';
@@ -72,19 +72,17 @@ export default function Services() {
         </div>
 
         <Reveal className="services__cta" delay={0.1} y={20}>
-          <Magnetic>
-            <a
-              href="#estimate"
-              className="btn btn--primary"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget('#estimate');
-              }}
-            >
-              {services.button}
-              <BtnArrow />
-            </a>
-          </Magnetic>
+          <a
+            href="#estimate"
+            className="btn btn--primary"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('#estimate');
+            }}
+          >
+            <BtnLabel>{services.button}</BtnLabel>
+            <BtnArrow />
+          </a>
         </Reveal>
       </div>
     </section>

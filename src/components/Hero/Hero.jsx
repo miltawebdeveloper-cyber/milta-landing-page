@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { animate, motion, useScroll, useTransform } from 'motion/react';
+import { Clock, ShieldCheck, UserRoundCheck } from 'lucide-react';
 import AnimatedHeading from '../ui/AnimatedHeading';
-import Magnetic from '../ui/Magnetic';
 import BtnArrow from '../ui/BtnArrow';
+import BtnLabel from '../ui/BtnLabel';
 import { hero } from '../../data/content';
 import { scrollToTarget } from '../../lib/lenis';
 import teamLarge from '../../assets/hero/team-960.webp';
@@ -11,6 +12,9 @@ import booksPhoto from '../../assets/hero/books-360.webp';
 import './Hero.css';
 
 const EASE = [0.22, 1, 0.36, 1];
+
+/* One icon per highlight, in the order they are written */
+const HIGHLIGHT_ICONS = [UserRoundCheck, Clock, ShieldCheck];
 
 const fadeUp = (ready, delay, y = 24) => ({
   initial: { opacity: 0, y },
@@ -66,39 +70,28 @@ export default function Hero({ ready }) {
           </motion.p>
 
           <motion.div className="hero__cta-wrap" {...fadeUp(ready, 0.95)}>
-            <Magnetic className="hero__magnet">
-              <a
-                href="#estimate"
-                className="btn btn--primary btn--pulse hero__cta"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget('#estimate');
-                }}
-              >
-                {hero.button}
-                <BtnArrow />
-              </a>
-            </Magnetic>
+            <a
+              href="#estimate"
+              className="btn btn--primary btn--pulse hero__cta"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget('#estimate');
+              }}
+            >
+              <BtnLabel>{hero.button}</BtnLabel>
+              <BtnArrow />
+            </a>
           </motion.div>
         </div>
 
         <div className="hero__visual">
-          {/* Champagne halo with a fine gold ring, behind everything */}
+          {/* Plain pale green disc, behind everything */}
           <motion.span
             className="hero__halo"
             aria-hidden="true"
             initial={{ opacity: 0, scale: 0.85 }}
             animate={ready ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 1.6, delay: 0.3, ease: EASE }}
-          />
-
-          {/* Outline arch offset behind the photo */}
-          <motion.span
-            className="hero__arch-line"
-            aria-hidden="true"
-            initial={{ opacity: 0, x: -14, y: 14 }}
-            animate={ready ? { opacity: 1, x: 0, y: 0 } : undefined}
-            transition={{ duration: 1.2, delay: 0.9, ease: EASE }}
           />
 
           {/* Arch-framed photo, revealed from the bottom up */}
@@ -131,7 +124,6 @@ export default function Hero({ ready }) {
             animate={ready ? { opacity: 1, scale: 1 } : undefined}
             transition={{ duration: 0.9, delay: 1.25, ease: EASE }}
           >
-            <span className="hero__inset-ring" />
             <img src={booksPhoto} width="360" height="360" alt="" loading="lazy" />
           </motion.div>
 
@@ -167,14 +159,25 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      {/* One line, exactly as written; the dots are only tinted, and each phrase stays unbroken */}
+      {/* One line, exactly as written; each phrase gets an icon and stays unbroken.
+          The dots are kept for screen readers, the icons do the separating on screen. */}
       <motion.p className="container hero__highlights" {...fadeUp(ready, 1.25)}>
-        {hero.highlights.split(' · ').map((item, i) => (
-          <Fragment key={item}>
-            {i > 0 && <span className="hero__hl-sep"> · </span>}
-            <span className="hero__hl">{item}</span>
-          </Fragment>
-        ))}
+        {hero.highlights.split(' · ').map((item, i) => {
+          const Icon = HIGHLIGHT_ICONS[i];
+          return (
+            <Fragment key={item}>
+              {i > 0 && <span className="sr-only"> · </span>}
+              <span className="hero__hl">
+                {Icon && (
+                  <span className="hero__hl-icon" aria-hidden="true">
+                    <Icon size={16} strokeWidth={2} />
+                  </span>
+                )}
+                {item}
+              </span>
+            </Fragment>
+          );
+        })}
       </motion.p>
     </section>
   );

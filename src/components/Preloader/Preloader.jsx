@@ -57,7 +57,6 @@ export default function Preloader({ onDone }) {
           <span style={{ transform: `scaleX(${progress / 100})` }} />
         </div>
       </motion.div>
-      <div className="preloader__glow" aria-hidden="true" />
     </motion.div>
   );
 }

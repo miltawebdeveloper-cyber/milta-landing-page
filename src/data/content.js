@@ -192,6 +192,8 @@ export const why = {
     'We work in your software: [list software you actually support].',
     'Our team is based in [city, country].',
   ],
+  // The site's existing call to action, repeated beside the reasons
+  button: 'Get a Free Estimate',
 };
 
 /* 8. Data Security */
@@ -226,12 +228,43 @@ export const faq = {
 /* 10. Closing Section + Form */
 export const closing = {
   title: 'Get Your Evenings Back and *Your Books Current*',
+  // The form's fields, choices and messages match the main website's contact form
+  // (milta-web ContactForm.jsx). Every field is required except Last name.
   fields: {
-    name: 'Name',
-    email: 'Work email',
-    phone: 'Phone',
-    need: 'what do you need?',
+    firstName: 'First name',
+    lastName: 'Last name',
+    companyName: 'Company name',
+    contactNumber: 'Contact number',
+    email: 'Email address',
+    howDidYouFind: 'How did you find us?',
+    serviceInterest: 'Service of interest',
+    requirement: 'Your requirement',
   },
+  choose: 'Choose one',
+  foundOptions: ['Google', 'Media', 'Email', 'Referral'],
+  serviceOptions: [
+    'Bookkeeping Services',
+    'Payroll Management',
+    'Tax Planning & Preparation',
+    'CPA Services',
+    'Controller Services',
+    'Virtual Assistant',
+    'Data Entry Services',
+    'Digital Marketing',
+  ],
+  errors: {
+    firstName: 'First name is required',
+    companyName: 'Company name is required',
+    contactNumber: 'Contact number is required',
+    contactNumberInvalid: 'Enter a valid contact number (10-15 digits)',
+    email: 'Email is required',
+    emailInvalid: 'Enter a valid email address',
+    howDidYouFind: 'Please let us know how you found us',
+    serviceInterest: 'Please select a service',
+    requirement: 'Please share your requirement',
+  },
+  // Shown under the form when sending fails
+  failed: 'Something went wrong. Please try again or email us directly.',
   button: 'Get a Free Estimate',
   // The business overview video: a file path or a YouTube / Vimeo link.
   video: {
@@ -248,6 +281,8 @@ export const footer = {
 /* Thank-You Page */
 export const thankYou = {
   title: 'Thank you, we have your request',
+  // The small pop-up shown over the form once it is sent (the title above, then this line).
+  popup: 'We will reply to you soon.',
   // Reads as one sentence; "[Pop-up Form Section]" is the link that opens the pop-up.
   text: {
     before: 'We will reply within an hour; you can also pick a meeting time now: ',

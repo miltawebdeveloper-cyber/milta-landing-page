@@ -1,10 +1,17 @@
 /*
- * 05 · How It Works: one ruled board. On desktop the three tabs head three columns,
- * each a dotted timeline; on tablets and phones the tabs switch the column shown.
+ * How It Works: the heading centred over one white board on the pale-green panel. On
+ * desktop the three tabs head three columns, each a simple timeline; the chosen column
+ * is tinted and its markers light up one by one, while the others rest in a quieter
+ * tone. On tablets and phones the tabs switch the column shown.
  */
+.how .section-head {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
 .how__board {
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-md);
@@ -25,33 +32,22 @@
   padding: 22px clamp(22px, 2.6vw, 36px);
   text-align: left;
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
   color: var(--muted);
   transition:
     background-color 0.35s var(--ease),
-    color 0.35s var(--ease),
-    border-color 0.35s var(--ease);
-}
-.how__tab + .how__tab {
-  border-left: 1px solid var(--line);
+    color 0.35s var(--ease);
 }
 .how__tab:not(.is-active):hover {
   background: var(--surface-2);
   color: var(--text);
 }
-/* The chosen tab and its column share one pale-green tint */
 .how__tab.is-active {
   background: var(--green-50);
   color: var(--green-900);
 }
 .how__tab:focus-visible {
   outline-offset: -4px;
-}
-.how__tab-bar {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--green-800);
 }
 .how__tab-icon {
   flex-shrink: 0;
@@ -60,14 +56,15 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1.5px solid var(--line-strong);
+  background: var(--surface-2);
   transition:
     background-color 0.35s var(--ease),
-    border-color 0.35s var(--ease),
     color 0.35s var(--ease);
 }
+.how__tab:not(.is-active):hover .how__tab-icon {
+  color: var(--green-800);
+}
 .how__tab.is-active .how__tab-icon {
-  border-color: var(--green-800);
   background: var(--green-800);
   color: #fff;
 }
@@ -82,9 +79,6 @@
 .how-panel {
   padding: clamp(30px, 3.4vw, 44px) clamp(22px, 2.6vw, 36px) clamp(34px, 4vw, 52px);
   transition: background-color 0.4s var(--ease);
-}
-.how-panel + .how-panel {
-  border-left: 1px solid var(--line);
 }
 .how-panel.is-active {
   background: var(--green-50);
@@ -123,19 +117,15 @@
   border-radius: 50%;
   background: currentColor;
 }
-/* Connector down to the next step: dashed, filled in green as the steps light up */
+/* Connector down to the next step, filled in green as the steps light up */
 .how-step__link {
   position: absolute;
   top: calc(var(--node) + 6px);
   bottom: 6px;
   left: calc(var(--node) / 2 - 1px);
   width: 2px;
-}
-.how-step__link::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-left: 2px dashed var(--line-strong);
+  border-radius: 2px;
+  background: var(--line);
 }
 .how-step__fill {
   position: absolute;
@@ -145,13 +135,16 @@
   transform-origin: 0 0;
 }
 .how-step__text {
-  padding-top: 0;
   font-size: 1rem;
   line-height: 1.58;
+  color: var(--muted);
+  transition: color 0.45s var(--ease);
+}
+.how-panel.is-active .how-step__text {
   color: var(--text);
 }
 
-/* Tablets and phones: folder tabs that switch which column is shown */
+/* Tablets and phones: tabs that switch which column is shown */
 @media (max-width: 900px) {
   .how__panels {
     grid-template-columns: 1fr;
@@ -168,9 +161,6 @@
   }
   .how-panel {
     padding: 34px clamp(20px, 5vw, 40px) 40px;
-  }
-  .how-panel + .how-panel {
-    border-left: 0;
   }
   .how-panel.is-active {
     background: none;
@@ -202,50 +192,5 @@
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-
-/* ---------- Identity: a drafting table ----------
-   Dotted grid paper instead of the green band; the board is an open table ruled top and
-   bottom, and the chosen column lifts off the paper in white. */
-.how.sheet {
-  background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.5' cy='1.5' r='1.1' fill='%23b8934f' fill-opacity='.42'/%3E%3C/svg%3E");
-  background-size: 22px 22px;
-  box-shadow: inset 0 0 0 1px var(--line-soft);
-}
-.how .section-head {
-  align-items: center;
-  text-align: center;
-  margin-inline: auto;
-}
-.how__board {
-  overflow: visible;
-  border: 0;
-  border-top: 1.5px solid var(--text);
-  border-bottom: 1.5px solid var(--text);
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.how__tab {
-  background: none;
-}
-.how__tab:not(.is-active):hover {
-  background: rgba(255, 255, 255, 0.72);
-}
-.how__tab.is-active,
-.how-panel.is-active {
-  background: var(--surface);
-}
-.how-panel.is-active {
-  box-shadow: 0 46px 60px -50px rgba(20, 40, 12, 0.4);
-}
-@media (max-width: 900px) {
-  .how__tab {
-    background: rgba(255, 255, 255, 0.5);
-  }
-  .how__tab.is-active {
-    background: var(--surface);
   }
 }

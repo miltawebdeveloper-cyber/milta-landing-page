@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import BtnArrow from '../ui/BtnArrow';
+import BtnLabel from '../ui/BtnLabel';
 import Logo from '../ui/Logo';
 import { nav } from '../../data/content';
 import { getLenis, scrollToTarget } from '../../lib/lenis';
@@ -13,7 +14,6 @@ export default function Navbar({ ready, minimal = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hovered, setHovered] = useState(null);
   const [active, setActive] = useState(null);
   const { scrollY } = useScroll();
 
@@ -89,7 +89,7 @@ export default function Navbar({ ready, minimal = false }) {
         animate={ready ? { y: hidden && !open ? -110 : 0, opacity: 1 } : { y: -110, opacity: 0 }}
         transition={{ duration: 0.7, ease: EASE, delay: ready && !scrolled ? 0.5 : 0 }}
       >
-        <div className="nav__inner">
+        <div className="container nav__inner">
           <a
             href="#top"
             className="nav__logo"
@@ -105,7 +105,7 @@ export default function Navbar({ ready, minimal = false }) {
 
           {!minimal && (
             <>
-              <nav className="nav__links" aria-label="Main" onMouseLeave={() => setHovered(null)}>
+              <nav className="nav__links" aria-label="Main">
                 {nav.links.map((link) => (
                   <a
                     key={link.href}
@@ -113,15 +113,7 @@ export default function Navbar({ ready, minimal = false }) {
                     className={`nav__link${active === link.href ? ' is-active' : ''}`}
                     aria-current={active === link.href ? 'location' : undefined}
                     onClick={(e) => go(e, link.href)}
-                    onMouseEnter={() => setHovered(link.href)}
                   >
-                    {hovered === link.href && (
-                      <motion.span
-                        layoutId="nav-hover"
-                        className="nav__hover"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      />
-                    )}
                     <span className="nav__link-text">{link.label}</span>
                     {active === link.href && (
                       <motion.span
@@ -136,7 +128,7 @@ export default function Navbar({ ready, minimal = false }) {
 
               <div className="nav__actions">
                 <a href="#estimate" className="btn btn--primary btn--sm" onClick={(e) => go(e, '#estimate')}>
-                  {nav.cta}
+                  <BtnLabel>{nav.cta}</BtnLabel>
                   <BtnArrow size={16} />
                 </a>
               </div>
@@ -180,7 +172,6 @@ export default function Navbar({ ready, minimal = false }) {
                     transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease: EASE }}
                   >
                     {link.label}
-                    {active === link.href && <span className="mobile-menu__dot" aria-hidden="true" />}
                   </motion.a>
                 </div>
               ))}
@@ -193,7 +184,7 @@ export default function Navbar({ ready, minimal = false }) {
               transition={{ duration: 0.5, delay: 0.45 }}
             >
               <a href="#estimate" className="btn btn--primary btn--block" onClick={(e) => go(e, '#estimate')}>
-                {nav.cta}
+                <BtnLabel>{nav.cta}</BtnLabel>
                 <BtnArrow />
               </a>
             </motion.div>

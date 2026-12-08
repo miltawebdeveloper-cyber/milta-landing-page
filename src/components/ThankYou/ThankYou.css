@@ -8,33 +8,6 @@
   padding: clamp(140px, 20vh, 190px) 0 clamp(60px, 8vw, 100px);
   text-align: center;
 }
-/* Flat concentric outline rings centred on the tick badge */
-.thanks__backdrop {
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-}
-.thanks__backdrop span {
-  position: absolute;
-  left: calc(var(--s) / -2);
-  top: calc(var(--s) / -2);
-  width: var(--s);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid rgba(44, 112, 27, 0.12);
-}
-.thanks__backdrop span:nth-child(1) {
-  --s: 260px;
-  border: 1.5px dashed rgba(44, 112, 27, 0.32);
-  animation: spin 50s linear infinite;
-}
-.thanks__backdrop span:nth-child(2) {
-  --s: 520px;
-}
-.thanks__backdrop span:nth-child(3) {
-  --s: 860px;
-}
 .thanks__inner {
   display: flex;
   flex-direction: column;
@@ -59,7 +32,7 @@
   inset: 0;
   z-index: -1;
   border-radius: 50%;
-  background: var(--champagne);
+  background: var(--green-300);
   animation: pulse-ring 2.8s var(--ease) infinite;
 }
 .thanks__title {

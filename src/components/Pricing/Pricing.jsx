@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Info } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
@@ -6,8 +5,6 @@ import Text from '../ui/Text';
 import { SERVICE_ICONS } from '../ui/serviceIcons';
 import { pricing } from '../../data/content';
 import './Pricing.css';
-
-const EASE = [0.22, 1, 0.36, 1];
 
 /**
  * 6. Pricing, set as one rate sheet: the service with a published rate (Bookkeeping) has
@@ -39,14 +36,6 @@ export default function Pricing() {
                   {plan.price && (
                     <p className="rate__price">
                       <span className="rate__figure">
-                        <motion.span
-                          className="rate__marker"
-                          aria-hidden="true"
-                          initial={{ scaleX: 0 }}
-                          whileInView={{ scaleX: 1 }}
-                          viewport={{ once: true, amount: 1 }}
-                          transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-                        />
                         <strong>{plan.price}</strong>
                       </span>{' '}
                       <span className="rate__unit">{plan.unit}</span>
