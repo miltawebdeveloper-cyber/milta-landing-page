@@ -10,6 +10,7 @@
 
 :root {
   /* Logo greens (sampled from the logo, deep → light) */
+  --green-950: #0f2a0b; /* deepest shade of the logo green: the contrast footer only */
   --green-900: #1d5512;
   --green-800: #2c701b; /* logo deep green: the primary colour */
   --green-700: #357f22;
@@ -68,7 +69,6 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 96px;
 }
-html.is-loading,
 html.menu-open {
   overflow: hidden;
 }

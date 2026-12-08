@@ -1,46 +1,119 @@
-/* Footer: the logo at left and the privacy link at right, underlined from the left on hover */
+/*
+ * Footer: the one dark (contrast) panel on the page, in the deepest shade of the logo green,
+ * inset and rounded like the form panel above it. The logo turns white; light-green accents.
+ * The logo and a line about Milta, the two offices, then email and social links.
+ * Four columns on computers, two on narrow laptops and tablets, one on phones.
+ */
 .footer {
-  padding: clamp(32px, 4vw, 44px) 0 clamp(28px, 4vw, 40px);
+  --footer-text: rgba(255, 255, 255, 0.88);
+  --footer-muted: rgba(255, 255, 255, 0.66);
+  margin: clamp(10px, 1.4vw, 18px) clamp(8px, 1.2vw, 16px) clamp(8px, 1.2vw, 16px);
+  padding: clamp(48px, 6vw, 80px) 0 clamp(44px, 5.5vw, 72px);
+  border-radius: var(--radius-xl);
+  background: var(--green-950);
+  color: var(--footer-text);
 }
 .footer__inner {
-  padding-top: clamp(24px, 3vw, 32px);
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr) minmax(0, 1fr) auto;
+  gap: 36px clamp(24px, 3vw, 44px);
 }
-.footer__link {
-  position: relative;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.3s var(--ease);
-}
-.footer__link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--green-800);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s var(--ease);
-}
-.footer__link:hover {
-  color: var(--green-900);
-}
-.footer__link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.footer :focus-visible {
+  outline-color: var(--green-300);
 }
 
-@media (max-width: 520px) {
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+/* The logo in white, as on the main website's footer */
+.footer__logo {
+  filter: brightness(0) invert(1);
+}
+.footer__about {
+  max-width: 340px;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--footer-muted);
+}
+
+.footer__block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-style: normal;
+}
+.footer__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--footer-text);
+}
+.footer__row svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green-300);
+}
+.footer__label {
+  font-weight: 600;
+  color: var(--green-300);
+}
+.footer__link {
+  color: var(--footer-text);
+  transition: color 0.3s var(--ease);
+}
+.footer__link:hover {
+  color: var(--green-300);
+}
+
+/* Social links: quiet round buttons that fill light green on hover */
+.footer__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--footer-text);
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.footer__social svg {
+  width: 19px;
+  height: 19px;
+}
+.footer__social:hover {
+  border-color: var(--green-300);
+  background: var(--green-300);
+  color: var(--green-950);
+  transform: translateY(-2px);
+}
+
+/* Narrow laptops and tablets: the logo and line across the top, the offices side by side */
+@media (max-width: 1240px) {
   .footer__inner {
-    flex-direction: column;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }

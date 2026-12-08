@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'motion/react';
+import { useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { getLenis, useLenis } from './lib/lenis';
-import Preloader from './components/Preloader/Preloader';
 import ScrollProgress from './components/ScrollProgress';
-import Cursor from './components/Cursor/Cursor';
 import BackToTop from './components/BackToTop/BackToTop';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
@@ -18,9 +16,7 @@ import Closing from './components/Closing/Closing';
 import Footer from './components/Footer/Footer';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const handleLoaded = useCallback(() => setLoading(false), []);
-  useLenis(loading);
+  useLenis(false);
 
   // The page starts at the top.
   useEffect(() => {
@@ -29,19 +25,16 @@ export default function App() {
     else window.scrollTo(0, 0);
   }, []);
 
-  const ready = !loading;
-
   return (
     <MotionConfig reducedMotion="user">
-      <Cursor />
-      <AnimatePresence>{loading && <Preloader key="preloader" onDone={handleLoaded} />}</AnimatePresence>
       <ScrollProgress />
-      <Navbar ready={ready} />
+      {/* No loading screen: the header and hero play their entrance as soon as the page opens. */}
+      <Navbar ready />
 
       {/* The thank-you page (components/ThankYou) is not shown: a sent form gets a small
           pop-up instead (components/Closing/SentPopup.jsx). */}
       <main>
-        <Hero ready={ready} />
+        <Hero ready />
         <VideoSection />
         <ProblemSolution />
         <Services />

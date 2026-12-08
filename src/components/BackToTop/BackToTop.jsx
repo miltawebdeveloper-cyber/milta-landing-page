@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import { getLenis } from '../../lib/lenis';
@@ -6,11 +6,32 @@ import './BackToTop.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+// The button sits in the bottom-right corner. It steps aside while the form card or the
+// footer passes under that corner, so it never covers a field, a phone number or a link.
+const CORNER = 110;
+const AVOID = '.estimate-form, .footer__inner';
+
+function coversContent() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  return [...document.querySelectorAll(AVOID)].some((el) => {
+    const r = el.getBoundingClientRect();
+    return r.right > w - CORNER && r.left < w && r.bottom > h - CORNER && r.top < h;
+  });
+}
+
 /** Round "back to top" button that appears once the page is scrolled; its ring fills with progress. */
 export default function BackToTop() {
   const { scrollY, scrollYProgress } = useScroll();
   const [show, setShow] = useState(false);
-  useMotionValueEvent(scrollY, 'change', (v) => setShow(v > 900));
+  const update = (y) => setShow(y > 900 && !coversContent());
+  useMotionValueEvent(scrollY, 'change', update);
+
+  useEffect(() => {
+    const onResize = () => update(window.scrollY);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toTop = () => {
     const lenis = getLenis();

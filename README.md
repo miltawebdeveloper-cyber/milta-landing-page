@@ -32,7 +32,6 @@ Every word on the site is in `src/data/content.js`, copied word for word from th
 | Business overview video (closing section) | `closing.video.src` in `content.js` |
 | Estimate form (Brevo) | Connected: see **The estimate form and Brevo** below. Set the `.env` settings on the server and send one test enquiry |
 | Pop-up form section and price value | Only on the thank-you page, which is not shown at the moment (see below). Still placeholders in the document |
-| Privacy policy link | `footer.privacy.href` in `content.js` |
 | Social share image | `og:image` in `index.html` needs the full https:// address once deployed |
 
 ## The estimate form and Brevo
@@ -113,7 +112,10 @@ Each section has its own look:
     found us and the service (two drop-downs); then the requirement. A field's line turns deep green
     from the left when you type in it; a field that needs fixing turns red and says why. The video
     goes under the card once added
-11. **Footer**: logo and privacy policy link
+11. **Footer**: the one dark (contrast) panel, in the deepest logo green, with the logo in white and
+    light-green accents: the logo with a line about Milta, the India and USA offices (address and phone),
+    the email address and the LinkedIn, Facebook, Instagram and YouTube links, as on the main
+    website (`footer` in `content.js`). Four columns on computers, two on tablets, one on phones
 
 **After the form is sent** the visitor stays on the page and a small pop-up appears over it: a
 tick, "Thank you, we have your request" and "We will reply to you soon." (`thankYou.popup`
@@ -138,11 +140,11 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
   lift slightly on hover and press in when clicked. The hero button gives a soft pulse to draw the
   eye (it stops on hover). The arrow is `src/components/ui/BtnArrow.jsx` and the rolling label
   `src/components/ui/BtnLabel.jsx` (screen readers hear the text once).
-- **Cursor**: on computers with a mouse, a green dot with a trailing ring replaces the pointer. The
-  ring grows over links and buttons and steps aside in form fields so the text caret shows
-  (`src/components/Cursor/`). Phones and tablets keep their normal touch behaviour.
-- **Back to top**: a round button appears after you scroll down; its ring fills as you scroll
-  (`src/components/BackToTop/`).
+- **No loading screen and the normal pointer**: the page opens straight onto the hero, which plays
+  its short entrance as it loads, and the mouse pointer is the browser's own.
+- **Back to top**: a round button appears after you scroll down; its ring fills as you scroll. It
+  steps aside while the form card or the footer passes under its corner, so it never covers a
+  field or a link (`src/components/BackToTop/`).
 - **Hover details**: problem rows tint lightly, service ticks fill, pricing icons turn green, FAQ
   buttons fill light green.
 
@@ -163,9 +165,10 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
 - Colours (the `:root` variables in `src/styles/global.css`) are the logo greens only: deep green
   `--green-800` #2c701b for buttons and accents, leaf green `--green-500` #609747 for fine rules,
   light green `--green-300` #a6d98a for badges, highlights and the button bloom, and tints
-  `--green-100`/`--green-50` for panels, all on white. The deep green is the one primary colour;
+  `--green-100`/`--green-50` for panels, all on white. The footer alone is dark: `--green-950`
+  #0f2a0b, the deepest shade of the logo green. The deep green is the one primary colour;
   the other two are kept for small accents.
-- If a visitor has "reduce motion" turned on, smooth scrolling and the custom cursor are off and
+- If a visitor has "reduce motion" turned on, smooth scrolling is off and
   animations are minimal.
 - Hero photos are from Unsplash under the Unsplash License (free for commercial use, no credit
   required): `photo-1600880292203-757bb62b4baf` (team) and `photo-1554224155-6726b3ff858f`

@@ -273,9 +273,31 @@ export const closing = {
   },
 };
 
-/* 11. Footer */
+/* 11. Footer: the same details as the main website's footer (miltafs.com) */
 export const footer = {
-  privacy: { label: 'Privacy policy', href: '#' }, // set href to your privacy policy page
+  about:
+    'Milta Accounting Services is a trusted outsourced accounting and financial service for small businesses across 50 states in the USA.',
+  offices: [
+    {
+      label: 'India:',
+      address: ['Sri Sai Tower, 3rd floor, Peelamedu,', 'Coimbatore, TN 641004, India'],
+      phone: '+91-96001 03723',
+      tel: '+919600103723',
+    },
+    {
+      label: 'USA:',
+      address: ['1065 SW 8th St #1676,', 'Miami, FL 33130, United States'],
+      phone: '+1 (813) 303-0213',
+      tel: '+18133030213',
+    },
+  ],
+  email: 'info@miltafs.com',
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/milta-accounding-services-pvt-ltd/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/miltaaccountingservices/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/milta_accountings/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@milta-accounting-service' },
+  ],
 };
 
 /* Thank-You Page */
