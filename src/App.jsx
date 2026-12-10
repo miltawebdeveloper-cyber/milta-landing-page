@@ -14,7 +14,6 @@ import Services from './components/Services/Services';
 import HowItWorks from './components/HowItWorks/HowItWorks';
 import IndustryPricing from './components/IndustryPricing/IndustryPricing';
 import CpaFirms from './components/CpaFirms/CpaFirms';
-import Pricing from './components/Pricing/Pricing';
 import WhyUs from './components/WhyUs/WhyUs';
 import Faq from './components/Faq/Faq';
 import Closing from './components/Closing/Closing';
@@ -74,7 +73,6 @@ export default function App() {
           <HowItWorks />
           <IndustryPricing />
           <CpaFirms />
-          <Pricing />
           <WhyUs />
           <Faq />
           <Closing />

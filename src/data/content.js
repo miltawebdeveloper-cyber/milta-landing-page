@@ -12,7 +12,7 @@ export const nav = {
   links: [
     { label: 'Our Services', href: '#services' },
     { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
+    { label: 'Pricing', href: '#industry-pricing' },
     { label: 'FAQ', href: '#faq' },
   ],
   cta: 'Start Free Trial Task',
@@ -308,47 +308,14 @@ export const cpaFirms = {
   },
 };
 
-/* 6. Pricing */
-export const pricing = {
-  title: 'Pricing',
-  plans: [
-    {
-      key: 'bookkeeping',
-      name: 'Bookkeeping',
-      price: '$12',
-      unit: 'per hour.',
-      text: 'Fair rate, quality work, and the same careful standard on every hour. Estimate after the free review.',
-    },
-    {
-      key: 'catchup',
-      name: 'Catch-Up',
-      text: 'Cost depends on the number of months and their condition. You get a fixed estimate before us start.',
-    },
-    {
-      key: 'payroll',
-      name: 'Payroll',
-      text: 'Pricing is based on your number of employees and pay frequency. Tell us your employee count, and we will send a quote.',
-      table: {
-        head: ['Employees', 'Price per pay run/month'],
-        rows: [
-          ['1–5', '[add price]'],
-          ['6–15', '[add price]'],
-          ['16+', 'Custom quote'],
-        ],
-      },
-    },
-  ],
-  note: '[Add any minimum hours, setup fee or software cost.]',
-};
-
 /* 7. Why Work With Us */
 export const why = {
   title: 'Why Work *With Us*',
   items: [
-    'A named account manager.',
-    'Overlap with your US working hours: [hours and time zone].',
-    'We work in your software: [list software you actually support].',
-    'Our team is based in [city, country].',
+    'A Skilled Account Manager.',
+    'Overlap with your US working hours from [EST, CST, MST, PST]',
+    'We work in your software: QuickBooks, Xero, Sage, Wave, Zoho Books, and other U.S.-based accounting platforms',
+    'We are based in the southern part of India, Coimbatore City.',
   ],
   // The site's existing call to action, repeated beside the reasons
   button: 'Start Free Trial Task',
@@ -357,7 +324,7 @@ export const why = {
 /* 8. Data Security */
 export const security = {
   title: 'Data *Security*',
-  text: 'Your records stay protected. [Describe the controls you actually use, for example, multi-factor login, role-based access, signed confidentiality agreements and encrypted file sharing.]',
+  text: 'Your records stay protected.',
 };
 
 /* 9. FAQ. An answer is either a string or a list of blocks (text, or a list of names). */

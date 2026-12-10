@@ -147,24 +147,21 @@ Each section has its own look:
    "Talk to My Account Manager" calls the US office. Below, two white panels: what we do for firms
    (ticks) and how it works (plain markers, no numbers), one under the other on phones
    (`cpaFirms` in `content.js`; `src/components/CpaFirms/`)
-6. **Pricing**: one rate sheet divided by hairlines. Bookkeeping, the service with a published
-   rate, has the tall pale-green panel on the left with $12 set large; Catch-Up and Payroll (with
-   its rate table) stack on the right; the note sits under the sheet. On tablets and phones the
-   three panels stack in one column
-7. **Why Work With Us** and 8. **Data Security**: on a pale-green panel, at left the title, then a
-   white Data Security card (a shield that draws itself on, the title and text) and the "Start Free
-   Trial Task" button; at right the four reasons as staggered white cards in two columns (the left
-   column set lower). One card is filled deep green with a light-green arrow, and the fill glides to
-   whichever card is pointed at or tapped. On tablets the cards sit below the text; on phones in
+6. **Why Work With Us** and 7. **Data Security**: on a pale-green panel, at left the title, the
+   Data Security card and the "Start Free Trial Task" button; at right the four reasons as
+   staggered white cards in two columns (the left column set lower). Data Security is set like the
+   four (the same size, pale-green icon tile and lettering; its shield draws itself on). One card
+   is filled deep green with a light-green arrow, and the fill glides to whichever of the five is
+   pointed at or tapped. On tablets the cards sit below the text; on phones in
    one column
-9. **FAQ**: a large title pinned at left, the questions at right; the open one sits on a soft
+8. **FAQ**: a large title pinned at left, the questions at right; the open one sits on a soft
    pale-green panel
-10. **Closing section**: a pale-green panel with the headline centred over one wide white form card
+9. **Closing section**: a pale-green panel with the headline centred over one wide white form card
     with underlined fields: first name, last name and company; contact number and email; how they
     found us and the service (two drop-downs); then the requirement. A field's line turns deep green
     from the left when you type in it; a field that needs fixing turns red and says why. The video
     goes under the card once added
-11. **Footer**: the one dark (contrast) panel, in the deepest logo green, with the logo in white and
+10. **Footer**: the one dark (contrast) panel, in the deepest logo green, with the logo in white and
     light-green accents: the logo with a line about Milta, the India and USA offices (address and phone),
     the email address and the LinkedIn, Facebook, Instagram and YouTube links, as on the main
     website (`footer` in `content.js`). Four columns on computers, two on tablets, one on phones.
@@ -192,7 +189,8 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
 - **Header**: a full-width white bar with the logo at left and the page links and "Get a Free
   Estimate" button grouped at right. Once you scroll it gets a little shorter with a soft shadow,
   hides while you scroll down and comes back when you scroll up. A pale-green pill marks the
-  section you are reading. On tablets and phones the links move into a fold-out menu.
+  section you are reading. The Pricing link goes to the industry price picker. On tablets and
+  phones the links move into a fold-out menu.
 - **Buttons**: deep-green pills with a light-green arrow badge. On hover (or keyboard focus) a
   light-green fill grows out of the badge until it fills the button, the label rolls up letter by
   letter, and the badge turns deep green while its arrow flies out and a fresh one slides in. They
@@ -204,7 +202,7 @@ Across the whole site (kept clean and professional: no ornamental lines, rings o
 - **Back to top**: a round button appears after you scroll down; its ring fills as you scroll. It
   steps aside while the form card or the footer passes under its corner, so it never covers a
   field or a link (`src/components/BackToTop/`).
-- **Hover details**: problem rows tint lightly, service ticks fill, pricing icons turn green, FAQ
+- **Hover details**: problem rows tint lightly, service ticks fill, FAQ
   buttons fill light green.
 
 ## Other files

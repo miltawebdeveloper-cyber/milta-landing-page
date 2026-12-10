@@ -187,6 +187,11 @@ body::after {
   padding-block: var(--section-y);
   overflow: clip; /* clip (not hidden) keeps position: sticky working inside */
 }
+/* Two panels in a row (For CPA and Accounting Firms, then Why Work With Us) keep a gap
+   as wide as their side margins, so they read as two panels. */
+.sheet + .sheet {
+  margin-top: clamp(8px, 1.2vw, 16px);
+}
 
 /* ---------- Brand logo image ---------- */
 .brand-logo {

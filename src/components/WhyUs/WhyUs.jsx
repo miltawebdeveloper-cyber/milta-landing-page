@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Clock, MapPin, MonitorCog, UserRoundCheck } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
-import AnimatedHeading from '../ui/AnimatedHeading';
 import Reveal from '../ui/Reveal';
 import BtnArrow from '../ui/BtnArrow';
 import BtnLabel from '../ui/BtnLabel';
@@ -35,31 +34,43 @@ function Shield() {
   );
 }
 
+/** The deep-green fill that glides to the chosen card (any of the five). */
+function CardFill() {
+  return (
+    <motion.span
+      className="why-card__fill"
+      layoutId="why-fill"
+      style={{ borderRadius: 22 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 30 }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/** The short arrow at the foot of the filled card. */
+function CardArrow() {
+  return (
+    <svg className="why-card__arrow" viewBox="0 0 44 12" aria-hidden="true">
+      <path d="M1 6h41M37 1l5 5-5 5" />
+    </svg>
+  );
+}
+
 /**
- * 7. Why Work With Us and 8. Data Security. At left the title, Data Security and the call
- * to action; at right the four reasons as staggered cards. One card is filled green, and
- * the fill glides to whichever card is pointed at (or tapped).
+ * 7. Why Work With Us and 8. Data Security. One grid of five cards: the title and the call
+ * to action take the first place (top left), then Data Security and the four reasons, the
+ * middle column set lower. One card is filled green, and the fill glides to whichever of
+ * the five is pointed at (or tapped).
  */
 export default function WhyUs() {
   const [active, setActive] = useState(START_CARD);
+  const securityActive = active === 'security';
 
   return (
     <section className="sheet why" id="why-us">
       <div className="container why__layout">
         <div className="why__intro">
           <SectionHeading title={why.title} align="left" />
-
-          <Reveal className="why__security" id="data-security" delay={0.15} y={24}>
-            <div className="why__security-head">
-              <span className="why__badge">
-                <Shield />
-              </span>
-              <AnimatedHeading as="h3" className="why__security-title" text={security.title} />
-            </div>
-            <p className="why__security-text">
-              <Text>{security.text}</Text>
-            </p>
-          </Reveal>
 
           <Reveal className="why__cta" delay={0.3} y={20}>
             <a
@@ -76,39 +87,55 @@ export default function WhyUs() {
           </Reveal>
         </div>
 
-        <ul className="why__grid">
+        {/* display: contents, so the cards share the grid with the title */}
+        <ul className="why__grid" role="list">
+          <motion.li
+            className={`why-card why-card--security${securityActive ? ' is-active' : ''}`}
+            id="data-security"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+            onMouseEnter={() => setActive('security')}
+            onClick={() => setActive('security')}
+          >
+            {securityActive && <CardFill />}
+            <span className="why-card__icon" aria-hidden="true">
+              <Shield />
+            </span>
+            <div className="why-card__body">
+              {/* The title's *asterisks* (the green italic accent) are dropped here, so it
+                  reads like the other cards' lettering, also on the green fill */}
+              <h3 className="why-card__text why-card__title">{security.title.replace(/\*/g, '')}</h3>
+              <p className="why-card__text why-card__sub">
+                <Text>{security.text}</Text>
+              </p>
+            </div>
+            <CardArrow />
+          </motion.li>
+
           {why.items.map((item, i) => {
             const Icon = WHY_ICONS[i] ?? UserRoundCheck;
             const isActive = active === i;
             return (
               <motion.li
                 key={item}
-                className={`why-card${i === 0 ? ' why-card--tint' : ''}${isActive ? ' is-active' : ''}`}
+                className={`why-card${isActive ? ' is-active' : ''}`}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: EASE }}
+                transition={{ duration: 0.9, delay: 0.25 + i * 0.1, ease: EASE }}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
               >
-                {isActive && (
-                  <motion.span
-                    className="why-card__fill"
-                    layoutId="why-fill"
-                    style={{ borderRadius: 22 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 30 }}
-                    aria-hidden="true"
-                  />
-                )}
+                {isActive && <CardFill />}
                 <span className="why-card__icon" aria-hidden="true">
                   <Icon size={22} strokeWidth={1.7} />
                 </span>
                 <p className="why-card__text">
                   <Text>{item}</Text>
                 </p>
-                <svg className="why-card__arrow" viewBox="0 0 44 12" aria-hidden="true">
-                  <path d="M1 6h41M37 1l5 5-5 5" />
-                </svg>
+                <CardArrow />
               </motion.li>
             );
           })}
