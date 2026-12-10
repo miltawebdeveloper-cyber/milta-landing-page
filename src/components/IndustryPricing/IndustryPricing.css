@@ -308,6 +308,49 @@
   line-height: 1.55;
   color: var(--muted);
 }
+/* The price box takes the focus when it replaces the form, for screen readers only */
+.ind-modal__price-box:focus {
+  outline: none;
+}
+
+/* ---------- The popup's first step: the email form ---------- */
+/* The field itself uses the estimate form's style (.field in Closing.css) */
+.ind-gate {
+  --error: #b42318; /* errors only, as in the estimate form */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.ind-gate__intro {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ind-gate__failure {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--error);
+}
+.ind-gate__failure svg {
+  flex: none;
+  margin-top: 1px;
+}
+.ind-gate__submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+/* Spam trap: off screen, never seen or reached by people */
+.ind-gate__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
@@ -342,5 +385,34 @@
 @media (max-width: 520px) {
   .ind-card__foot .btn {
     width: 100%;
+    justify-content: space-between;
+  }
+}
+/* Small phones: less padding inside the card, so the list and the button have room */
+@media (max-width: 480px) {
+  .ind-card {
+    padding: 24px 20px;
+  }
+  .ind-card__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+  }
+  .ind-modal__backdrop {
+    padding: 16px;
+  }
+  .ind-modal {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 319px) {
+  .ind-card {
+    padding: 22px 16px;
+  }
+  .ind-modal__backdrop {
+    padding: 12px;
+  }
+  .ind-modal {
+    padding: 22px 16px;
   }
 }

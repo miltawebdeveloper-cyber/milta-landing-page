@@ -164,6 +164,12 @@ export const industryPricing = {
   subheadline:
     'Tap your industry to see the services we handle for it and your price structure, starting at $499. No hourly guesswork.',
   button: 'See Your Price Structure',
+  // The popup asks for an email address first; the price shows once it has been sent.
+  // The field's label and messages are the estimate form's (closing.fields / closing.errors).
+  priceForm: {
+    intro: 'Enter your email to see your price structure.',
+    button: 'Show My Price Structure',
+  },
   price: '$499',
   industries: [
     {

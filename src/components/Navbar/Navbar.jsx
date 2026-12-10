@@ -11,7 +11,12 @@ import './Navbar.css';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function Navbar({ ready, minimal = false }) {
+/**
+ * The header. `minimal` shows just the logo (the thank-you page). `away` is for a page
+ * without the landing page's sections (the legal pages): the full header shows, and each
+ * link opens the landing page at its section.
+ */
+export default function Navbar({ ready, minimal = false, away = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -44,7 +49,7 @@ export default function Navbar({ ready, minimal = false }) {
 
   // Scroll-spy: the link whose section spans the middle of the viewport is marked active.
   useEffect(() => {
-    if (minimal) {
+    if (minimal || away) {
       setActive(null);
       return undefined;
     }
@@ -69,7 +74,7 @@ export default function Navbar({ ready, minimal = false }) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [minimal]);
+  }, [minimal, away]);
 
   const go = (e, href) => {
     e.preventDefault();
@@ -79,7 +84,9 @@ export default function Navbar({ ready, minimal = false }) {
       getLenis()?.start();
       setOpen(false);
     }
-    scrollToTarget(href);
+    // Away from the landing page, open it at the section; on it, glide there.
+    if (away) goHome(href);
+    else scrollToTarget(href);
   };
 
   return (
@@ -99,7 +106,7 @@ export default function Navbar({ ready, minimal = false }) {
             href="#top"
             className="nav__logo"
             onClick={(e) => {
-              if (!minimal) return go(e, '#top');
+              if (!minimal && !away) return go(e, '#top');
               e.preventDefault();
               goHome();
             }}
@@ -158,6 +165,9 @@ export default function Navbar({ ready, minimal = false }) {
           <motion.div
             id="mobile-menu"
             className="mobile-menu"
+            // Smooth scrolling is paused while the menu is open; this lets the menu itself
+            // scroll natively on short screens (a phone held sideways).
+            data-lenis-prevent=""
             initial={{ clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}
             animate={{ clipPath: 'inset(0 0 0% 0 round 0 0 0px 0px)' }}
             exit={{ clipPath: 'inset(0 0 100% 0 round 0 0 32px 32px)' }}

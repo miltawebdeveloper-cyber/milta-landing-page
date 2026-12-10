@@ -1,10 +1,14 @@
 /**
- * The estimate form's handler, shared by the two ways the site runs:
+ * The handler for the site's two forms, shared by the two ways the site runs:
  * - the Node server (server/server.js, npm start), and
  * - Vercel (api/contact.js, a Vercel Function at /api/contact).
  *
- * It checks each enquiry and emails it to the Milta team through Brevo: template #11, with
- * the same recipients and payload as the main website (milta-web/server/server.js). The
+ * The estimate form: every field. A price structure request ("See Your Price Structure" in
+ * the industry picker, sent with formType "price-structure"): only an email address and the
+ * industry chosen.
+ *
+ * It checks each one and emails it to the Milta team through Brevo: template #11, with the
+ * same recipients and payload as the main website (milta-web/server/server.js). The
  * settings are environment variables (see .env.example), read on every request, so they
  * can come from .env, from the host, or from Vercel's Environment Variables.
  */
@@ -65,15 +69,22 @@ function checkForm(form) {
   return null;
 }
 
-/* ---------- Brevo ---------------------------------------------------------------------- */
-async function sendBrevoContactEmail(brevo, form) {
+/** A price structure request: a valid email address and the industry. Returns the problem, or null. */
+function checkPriceRequest(request) {
+  if (!request.email || request.email.length > 254 || !EMAIL_RE.test(request.email)) {
+    return 'Please enter a valid email address.';
+  }
+  if (!request.industry) return 'Please choose your industry.';
+  if (request.industry.length > 200) return 'The industry field is too long.';
+  return null;
+}
+
+/* ---------- The emails ----------------------------------------------------------------- */
+/** The estimate form's email: sent showing the visitor's name; Reply goes to them. */
+function contactEmail(form) {
   const fullName = `${form.firstName} ${form.lastName}`.trim() || 'User';
-  const payload = {
-    to: brevo.to.map((email) => ({ email, name: brevo.toName })),
-    templateId: brevo.templateId,
-    // Sent from the verified address, showing the visitor's name and where it came from.
-    sender: { email: brevo.senderEmail, name: `${fullName} (Landing Page)` },
-    // "Reply" in the inbox goes straight to the visitor.
+  return {
+    senderName: `${fullName} (Landing Page)`,
     replyTo: { email: form.email, name: fullName },
     // The names template #11 reads as {{ params.xxx }}.
     params: {
@@ -87,6 +98,40 @@ async function sendBrevoContactEmail(brevo, form) {
       service_interest: form.serviceInterest,
       message: form.message,
     },
+  };
+}
+
+/**
+ * A price structure request's email, in the same template as an enquiry: the email address,
+ * and the industry in the service and message lines (the other lines are left empty). It is
+ * sent as form_type "contact" so the template shows those lines, as it does for an enquiry;
+ * the sender name tells the two apart.
+ */
+function priceRequestEmail(request) {
+  return {
+    senderName: 'Price Structure Request (Landing Page)',
+    replyTo: { email: request.email },
+    params: {
+      form_type: 'contact',
+      email: request.email,
+      service_interest: `Price structure: ${request.industry}`,
+      message:
+        `Asked to see the price structure for ${request.industry} ("See Your Price Structure" ` +
+        'on the landing page). Only the email address was given.',
+    },
+  };
+}
+
+/* ---------- Brevo ---------------------------------------------------------------------- */
+async function sendBrevoEmail(brevo, { senderName, replyTo, params }) {
+  const payload = {
+    to: brevo.to.map((email) => ({ email, name: brevo.toName })),
+    templateId: brevo.templateId,
+    // Sent from the verified address, showing who it is from and that it came from this page.
+    sender: { email: brevo.senderEmail, name: senderName },
+    // "Reply" in the inbox goes straight to the visitor.
+    replyTo,
+    params,
   };
 
   const response = await fetch(brevo.apiUrl, {
@@ -131,17 +176,29 @@ export async function processContact(body, ip) {
   // The hidden trap field: people leave it empty. A bot that fills it is told "sent".
   if (text(body.website)) return { status: 200, body: { success: true } };
 
-  const form = {
-    firstName: text(body.firstName),
-    lastName: text(body.lastName),
-    companyName: text(body.companyName),
-    email: text(body.email),
-    phoneNumber: text(body.phoneNumber),
-    howDidYouFind: text(body.howDidYouFind),
-    serviceInterest: text(body.serviceInterest),
-    message: text(body.message),
-  };
-  const problem = checkForm(form);
+  // A price structure request carries only an email address and the industry; anything else
+  // is the estimate form.
+  const isPriceRequest = text(body.formType) === 'price-structure';
+  let problem;
+  let outgoing; // the email to the team
+  if (isPriceRequest) {
+    const request = { email: text(body.email), industry: text(body.industry) };
+    problem = checkPriceRequest(request);
+    outgoing = priceRequestEmail(request);
+  } else {
+    const form = {
+      firstName: text(body.firstName),
+      lastName: text(body.lastName),
+      companyName: text(body.companyName),
+      email: text(body.email),
+      phoneNumber: text(body.phoneNumber),
+      howDidYouFind: text(body.howDidYouFind),
+      serviceInterest: text(body.serviceInterest),
+      message: text(body.message),
+    };
+    problem = checkForm(form);
+    outgoing = contactEmail(form);
+  }
   if (problem) return { status: 400, body: { error: problem } };
 
   const brevo = brevoSettings();
@@ -152,8 +209,8 @@ export async function processContact(body, ip) {
   }
 
   try {
-    const result = await sendBrevoContactEmail(brevo, form);
-    console.log('Contact email sent:', result.messageId || result);
+    const result = await sendBrevoEmail(brevo, outgoing);
+    console.log(isPriceRequest ? 'Price structure request sent:' : 'Contact email sent:', result.messageId || result);
     return { status: 200, body: { success: true } };
   } catch (err) {
     // The email is the only record of the enquiry, so a failed send must not report success.

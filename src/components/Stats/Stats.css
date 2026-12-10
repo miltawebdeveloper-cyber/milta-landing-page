@@ -43,3 +43,16 @@
     gap: 32px 16px;
   }
 }
+/* Small phones: the figures scale with the screen so "1,000+" stays inside its column */
+@media (max-width: 420px) {
+  .stats__list {
+    padding-inline: 14px;
+    gap: 28px 12px;
+  }
+  .stats__figure {
+    font-size: clamp(2.4rem, 13vw, 3.2rem);
+  }
+  .stats__label {
+    font-size: 0.94rem;
+  }
+}

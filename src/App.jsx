@@ -51,9 +51,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
       {/* No loading screen: the header and hero play their entrance as soon as the page opens. */}
-      {/* On a legal page and the thank-you page the header shows just the logo, which
-          leads back home. */}
-      <Navbar ready minimal={Boolean(doc) || thanks} />
+      {/* A legal page has the full header, its links opening the landing page at their
+          section; the thank-you page shows just the logo, which leads back home. */}
+      <Navbar ready minimal={thanks} away={Boolean(doc)} />
 
       {doc ? (
         <main>

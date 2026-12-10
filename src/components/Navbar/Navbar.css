@@ -24,16 +24,17 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 84px;
+  height: var(--nav-h);
   transition: height 0.5s var(--ease);
 }
 .nav--scrolled .nav__inner {
-  height: 70px;
+  height: calc(var(--nav-h) - 14px);
 }
 .nav__logo {
   display: flex;
   flex-shrink: 0;
   margin-right: auto;
+  padding-block: 4px; /* a comfortable tap target around the logo */
 }
 .nav__logo .brand-logo {
   transition: height 0.5s var(--ease);
@@ -123,8 +124,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 32px;
   padding: calc(var(--header-h) + 44px) var(--gutter) 36px;
   background: #fff;
+  /* Scrolls on its own when the screen is too short for every link and the button */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .mobile-menu__links {
   display: flex;
@@ -166,12 +171,42 @@
   }
   .nav__inner,
   .nav--scrolled .nav__inner {
-    height: 72px;
+    height: var(--nav-h);
   }
 }
 @media (max-width: 420px) {
   .nav .brand-logo,
   .nav--scrolled .nav__logo .brand-logo {
     height: 36px !important;
+  }
+}
+/* Phones held sideways: a smaller logo, and the menu's links in two columns so they and
+   the button fit on the short screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav .brand-logo,
+  .nav--scrolled .nav__logo .brand-logo {
+    height: 34px !important;
+  }
+  .nav__burger {
+    width: 42px;
+    height: 42px;
+  }
+  .mobile-menu {
+    justify-content: flex-start;
+    gap: 22px;
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: 22px;
+  }
+  .mobile-menu__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+  .mobile-menu__links a {
+    padding: 6px 0;
+    font-size: 2rem;
+  }
+  .mobile-menu__footer {
+    max-width: 420px;
   }
 }

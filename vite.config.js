@@ -2,8 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * While developing (npm run dev / npm run preview) this answers the form's POST to
- * /api/contact itself: it prints what was sent in the terminal and replies "sent".
+ * While developing (npm run dev / npm run preview) this answers the forms' POST to
+ * /api/contact itself (the estimate form and the price structure request): it prints what
+ * was sent in the terminal and replies "sent".
  * Nothing is emailed. The real sender is the Node server (npm start, server/server.js).
  * CONTACT_STUB=fail npm run dev  -> replies with an error, to see the failure message.
  */

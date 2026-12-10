@@ -70,6 +70,24 @@
     --ticker-h: 36px;
   }
 }
+/* Small phones (iPhone SE 1st gen, compact Androids): a little more width for the content */
+@media (max-width: 374px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+@media (max-width: 319px) {
+  :root {
+    --gutter: 12px;
+  }
+}
+/* Phones held sideways: a slimmer header, so it does not take a third of the screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --ticker-h: 32px;
+    --nav-h: 60px;
+  }
+}
 
 /* ---------- Reset ---------- */
 *,
@@ -301,10 +319,13 @@ body::after {
   border-radius: 999px;
 }
 
-/* Label: each letter rolls up and an identical copy rises into its place */
+/* Label: each letter rolls up and an identical copy rises into its place. On a screen too
+   narrow for the whole label it gives way, so the badge always stays inside the pill. */
 .btn__label {
   position: relative;
   display: inline-flex;
+  min-width: 0;
+  overflow: hidden;
 }
 .btn__roll {
   display: inline-flex;
@@ -509,6 +530,37 @@ body::after {
   --bloom: 32;
   width: 100%;
   justify-content: space-between;
+}
+/* Small phones: a slightly smaller badge, label and spacing, so the longest labels
+   ("See Your Price Structure", "Get My Partner Estimate") fit in narrow cards */
+@media (max-width: 400px) {
+  .btn {
+    --badge: 38px;
+    --pad: 6px;
+    gap: 10px;
+    padding-left: 20px;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 340px) {
+  .btn {
+    --badge: 36px;
+    gap: 8px;
+    padding-left: 16px;
+    font-size: 0.8125rem;
+  }
+}
+/* The narrowest screens (folding phones' cover screens, 280px): the same again, a step
+   smaller, so every label is still whole */
+@media (max-width: 319px) {
+  .btn {
+    --badge: 34px;
+    --pad: 5px;
+    gap: 6px;
+    padding-left: 14px;
+    font-size: 0.75rem;
+  }
 }
 
 /* ---------- Scroll progress ---------- */

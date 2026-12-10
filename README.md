@@ -40,6 +40,19 @@ answer is emailed to the Milta team through **Brevo** (template #11, the same re
 payload as the main website). The sender shows as "<visitor's name> (Landing Page)", and Reply
 goes to the visitor.
 
+**See Your Price Structure** (in "Your Industry. Your Fixed Price.") asks for an email address
+before it shows the price. The popup opens on a short form ("Enter your email to see your
+price structure.", one Email address field and "Show My Price Structure"); the address is
+checked like the estimate form's, then sent with the industry chosen, and only once it has
+been delivered does the popup show the price. If sending fails, the visitor stays on the form
+and sees why. After one email, the price opens straight away for every industry for the rest
+of the visit (until the browser tab is closed). The request goes to the same address, the same
+people and the same template #11 as an enquiry: the sender shows as "Price Structure Request
+(Landing Page)", Reply goes to the visitor, the service line reads "Price structure:
+<industry>" and the message says what was asked for; the name, company and phone lines are
+empty. Its words are `industryPricing.priceForm` in `content.js`; the popup is
+`src/components/IndustryPricing/`.
+
 The site runs on its own small **Node server** (`server/server.js`, Node 18+, nothing to
 install). It serves the built site from `dist/` (compressed, with long caching for the
 fingerprinted files) and answers the form at `POST /api/contact`. The Brevo key stays on the
@@ -48,8 +61,8 @@ server; the browser never sees it.
 | Piece | File |
 | --- | --- |
 | Fields, choices and messages | `closing` in `src/data/content.js` |
-| Checks in the browser and sending | `src/lib/submitEstimate.js` |
-| The form's handler: checks again, spam limit, then calls Brevo | `server/contact.js` (shared by the two below) |
+| Checks in the browser and sending (the estimate form and the price structure request) | `src/lib/submitEstimate.js` |
+| The forms' handler: checks again, spam limit, then calls Brevo | `server/contact.js` (shared by the two below) |
 | Node server: the site and `/api/contact` | `server/server.js` |
 | On **Vercel**: `/api/contact` as a Vercel Function | `api/contact.js` |
 | **Private** settings (live Brevo API key) | `.env`: **ignored by git**; `.env.example` lists every setting |
@@ -173,9 +186,10 @@ for word (`legal` in `content.js`; `src/components/Legal/`). Each has its own ad
 `#terms-of-service` and `#privacy-policy` (for example `https://your-site/#privacy-policy`), so
 they can be linked to from ads, emails or the main website. A page shows the title and opening
 text, the sections in one narrow column, then the closing lines on a pale-green panel with the
-"Start Free Trial Task" button, which goes back to the form. The header shows only the logo, which
-leads home, as does "Back to home"; the footer marks the page that is open, and the browser tab
-title follows the page
+"Start Free Trial Task" button, which goes back to the form. The page has the same header and
+footer as the landing page: the header's links and button open the landing page at their section
+(the logo and "Back to home" lead to the top); the footer marks the page that is open, and the
+browser tab title follows the page
 
 **After the form is sent** the **Thank-You Page** opens (`src/components/ThankYou/`): a tick
 in a pale-green circle, "Thank you, we have your request." and "Our team will be in touch with

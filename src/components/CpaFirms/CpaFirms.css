@@ -84,6 +84,7 @@
 }
 .cpa-tile__label {
   min-width: 0;
+  overflow-wrap: break-word;
 }
 /* The tick: an empty circle, filled deep green once the tile is chosen */
 .cpa-tile__tick {
@@ -437,9 +438,9 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 14px;
+    gap: 12px;
     min-height: 64px;
-    padding: 12px 50px 12px 14px;
+    padding: 12px 46px 12px 14px;
   }
   .cpa-tile__tick {
     top: 50%;
@@ -449,5 +450,23 @@
   .cpa-tile__icon {
     width: 36px;
     height: 36px;
+  }
+}
+/* Small phones: less padding inside the board, so the plan's full-width buttons keep
+   their whole label */
+@media (max-width: 480px) {
+  .cpa-choices,
+  .cpa-result {
+    padding: 26px 20px;
+  }
+  .cpa-panel {
+    padding: 26px 20px;
+  }
+}
+@media (max-width: 319px) {
+  .cpa-choices,
+  .cpa-result,
+  .cpa-panel {
+    padding: 24px 14px;
   }
 }
