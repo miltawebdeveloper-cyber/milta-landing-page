@@ -158,19 +158,32 @@ export const howItWorks = {
   ],
 };
 
+/* The price structure popup, in Your Industry. Your Fixed Price. and For CPA and Accounting
+   Firms (src/components/PriceGate): it asks for a business email address first, and the
+   price shows once it has been sent. Each section asks once a visit, on its own: an email
+   for an industry does not open the firms' rate, nor the other way round. The field's messages are the estimate form's (closing.errors). */
+export const priceForm = {
+  tag: '50–60% Cost Savings',
+  title: 'Save 50–60% on Accounting Costs. Get the Same Quality of Service.',
+  text: 'Get expert accounting support at a lower cost without compromising on service quality.',
+  prompt: 'Enter your business email to unlock our transparent pricing.',
+  label: 'Business Email Address',
+  placeholder: 'Enter your business email',
+  hint: 'Your pricing details will be revealed after email submission.',
+  button: 'Unlock My Pricing',
+  note: 'No obligation. Explore cost-effective accounting solutions.',
+};
+
 /* 5b. Pick Your Industry: Fixed Price from $499 */
 export const industryPricing = {
   title: 'Your Industry.\n*Your Fixed Price.*',
   subheadline:
     'Tap your industry to see the services we handle for it and your price structure, starting at $499. No hourly guesswork.',
   button: 'See Your Price Structure',
-  // The popup asks for an email address first; the price shows once it has been sent.
-  // The field's label and messages are the estimate form's (closing.fields / closing.errors).
-  priceForm: {
-    intro: 'Enter your email to see your price structure.',
-    button: 'Show My Price Structure',
-  },
+  // The popup's price, once the email has been sent: "Fixed Price from $499. No hourly guesswork."
   price: '$499',
+  priceLabel: 'Fixed Price from',
+  priceSummary: 'No hourly guesswork.',
   industries: [
     {
       key: 'manufacturing',
@@ -267,8 +280,10 @@ export const industryPricing = {
 export const cpaFirms = {
   eyebrow: 'For CPA and Accounting Firms',
   title: 'Extra Hands for Your Clients’ *Books and Payroll*',
+  // The document's line ends "$12 per hour." (result.price and result.unit): that is added
+  // once the visitor has opened the rate with their email, and left out until then.
   subheadline:
-    'A dedicated offshore team that works under your review. Your standards, your client relationship. $12 per hour.',
+    'A dedicated offshore team that works under your review. Your standards, your client relationship.',
   needQuestion: 'What do you need help with?',
   needs: [
     { key: 'bookkeeping', label: 'Monthly bookkeeping for clients' },
@@ -284,12 +299,15 @@ export const cpaFirms = {
     price: '$12',
     unit: 'per hour.',
     priceText: 'Same careful standard on every hour.',
+    // The rate shows once the visitor has sent their email in the price structure popup
+    // (priceForm); until then this button opens it. The popup's price is headed priceTitle.
+    priceButton: 'See Your Price Structure',
+    priceTitle: 'CPA and Accounting Firms',
     line: 'Estimate after a free review. You approve all work before it reaches your client.',
-    // The first two open the estimate form with the plan filled in; the third calls the US
+    // The first opens the estimate form with the plan filled in; the second calls the US
     // office (the number in the footer).
     buttons: {
       estimate: 'Get My Partner Estimate',
-      trial: 'Try One Client File Free',
       talk: 'Talk to My Account Manager',
     },
   },
@@ -333,7 +351,9 @@ export const security = {
   text: 'Your records stay protected.',
 };
 
-/* 9. FAQ. An answer is either a string or a list of blocks (text, or a list of names). */
+/* 9. FAQ. An answer is either a string or a list of blocks (text, or a list of names). An
+   answer that gives a price that is shown only after an email has `locked`: the answer to
+   show until then, and which section's price it waits for (src/lib/priceUnlock.js). */
 export const faq = {
   title: 'FAQ',
   items: [
@@ -348,6 +368,12 @@ export const faq = {
     {
       q: 'Is the $499 price available to CPA and accounting firms?',
       a: 'No. Firms have their own partner rate of $12 per hour, with an estimate after a free review.',
+      // Until the visitor has opened the firms' rate (For CPA and Accounting Firms, with their
+      // email), the answer leaves the rate out
+      locked: {
+        section: 'cpa',
+        a: 'No. Firms have their own partner rate, shown in For CPA and Accounting Firms, with an estimate after a free review.',
+      },
     },
     {
       q: 'What is the free trial task?',

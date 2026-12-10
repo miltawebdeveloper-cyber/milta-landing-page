@@ -5,6 +5,7 @@ import AnimatedHeading from '../ui/AnimatedHeading';
 import Reveal from '../ui/Reveal';
 import Text from '../ui/Text';
 import { faq } from '../../data/content';
+import { usePricesUnlocked } from '../../lib/priceUnlock';
 import './Faq.css';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -28,6 +29,12 @@ function Answer({ a }) {
       </div>
     ),
   );
+}
+
+/** An answer that gives a price shown only after an email: without it until then. */
+function ItemAnswer({ item }) {
+  const unlocked = usePricesUnlocked(item.locked?.section);
+  return <Answer a={item.locked && !unlocked ? item.locked.a : item.a} />;
 }
 
 /** 9. FAQ: the title pinned on the left, a ruled list of questions on the right. */
@@ -74,7 +81,7 @@ export default function Faq() {
                       transition={{ duration: 0.5, ease: EASE }}
                     >
                       <div className="faq__answer-inner">
-                        <Answer a={item.a} />
+                        <ItemAnswer item={item} />
                       </div>
                     </motion.div>
                   )}

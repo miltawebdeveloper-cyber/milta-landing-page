@@ -21,6 +21,8 @@ function brevoSettings() {
     apiUrl: env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email',
     senderEmail: env.BREVO_SENDER_EMAIL || 'info@miltafs.com', // must be a verified sender
     templateId: Number(env.BREVO_CONTACT_TEMPLATE_ID || 11),
+    // Price structure requests' own template; when not set they use the contact template.
+    priceTemplateId: Number(env.BREVO_PRICE_TEMPLATE_ID) || null,
     to: (env.BREVO_CONTACT_TO_EMAILS || '')
       .split(',')
       .map((s) => s.trim())
@@ -102,18 +104,22 @@ function contactEmail(form) {
 }
 
 /**
- * A price structure request's email, in the same template as an enquiry: the email address,
- * and the industry in the service and message lines (the other lines are left empty). It is
- * sent as form_type "contact" so the template shows those lines, as it does for an enquiry;
- * the sender name tells the two apart.
+ * A price structure request's email. Its own template (BREVO_PRICE_TEMPLATE_ID) when one is
+ * set, which can show {{ params.email }} and {{ params.industry }}. Otherwise the enquiry
+ * template: there it is sent as form_type "contact", so the template shows the email, service
+ * and message lines as it does for an enquiry (the other lines are left empty), and the
+ * sender name tells the two apart.
  */
-function priceRequestEmail(request) {
+function priceRequestEmail(request, brevo) {
+  const ownTemplate = Boolean(brevo.priceTemplateId);
   return {
+    templateId: ownTemplate ? brevo.priceTemplateId : brevo.templateId,
     senderName: 'Price Structure Request (Landing Page)',
     replyTo: { email: request.email },
     params: {
-      form_type: 'contact',
+      form_type: ownTemplate ? 'price-structure' : 'contact',
       email: request.email,
+      industry: request.industry,
       service_interest: `Price structure: ${request.industry}`,
       message:
         `Asked to see the price structure for ${request.industry} ("See Your Price Structure" ` +
@@ -123,10 +129,10 @@ function priceRequestEmail(request) {
 }
 
 /* ---------- Brevo ---------------------------------------------------------------------- */
-async function sendBrevoEmail(brevo, { senderName, replyTo, params }) {
+async function sendBrevoEmail(brevo, { templateId, senderName, replyTo, params }) {
   const payload = {
     to: brevo.to.map((email) => ({ email, name: brevo.toName })),
-    templateId: brevo.templateId,
+    templateId: templateId ?? brevo.templateId,
     // Sent from the verified address, showing who it is from and that it came from this page.
     sender: { email: brevo.senderEmail, name: senderName },
     // "Reply" in the inbox goes straight to the visitor.
@@ -179,12 +185,13 @@ export async function processContact(body, ip) {
   // A price structure request carries only an email address and the industry; anything else
   // is the estimate form.
   const isPriceRequest = text(body.formType) === 'price-structure';
+  const brevo = brevoSettings();
   let problem;
   let outgoing; // the email to the team
   if (isPriceRequest) {
     const request = { email: text(body.email), industry: text(body.industry) };
     problem = checkPriceRequest(request);
-    outgoing = priceRequestEmail(request);
+    outgoing = priceRequestEmail(request, brevo);
   } else {
     const form = {
       firstName: text(body.firstName),
@@ -201,7 +208,6 @@ export async function processContact(body, ip) {
   }
   if (problem) return { status: 400, body: { error: problem } };
 
-  const brevo = brevoSettings();
   const missing = [!brevo.apiKey && 'BREVO_API_KEY', !brevo.to.length && 'BREVO_CONTACT_TO_EMAILS'].filter(Boolean);
   if (missing.length) {
     console.error(`Contact form: ${missing.join(' and ')} not set.`);

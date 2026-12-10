@@ -193,165 +193,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* ---------- Price Structure Popup Card ---------- */
-.ind-modal__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(15, 42, 11, 0.54);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.ind-modal {
-  width: min(100%, 480px);
-  max-height: calc(100dvh - 40px);
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.2vw, 34px);
-  box-shadow: var(--shadow-lg);
-}
-
-.ind-modal__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.ind-modal__id {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.ind-modal__icon {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--green-800);
-  color: #fff;
-}
-
-.ind-modal__title {
-  font-size: clamp(1.6rem, 2.4vw, 1.95rem);
-  color: var(--green-900);
-}
-
-.ind-modal__close {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  transition:
-    background-color 0.25s var(--ease),
-    color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
-}
-
-@media (hover: hover) {
-  .ind-modal__close:hover {
-    background: var(--green-50);
-    border-color: var(--green-500);
-    color: var(--green-900);
-  }
-}
-
-.ind-modal__price-box {
-  padding: 20px 22px;
-  border-radius: var(--radius-md);
-  background: var(--green-50);
-  border: 1px solid var(--green-200);
-}
-
-.ind-modal__starting {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green-800);
-  margin-bottom: 4px;
-}
-
-.ind-modal__figure {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.ind-modal__figure strong {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5vw, 3.6rem);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  color: var(--green-900);
-}
-
-.ind-modal__summary {
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-/* The price box takes the focus when it replaces the form, for screen readers only */
-.ind-modal__price-box:focus {
-  outline: none;
-}
-
-/* ---------- The popup's first step: the email form ---------- */
-/* The field itself uses the estimate form's style (.field in Closing.css) */
-.ind-gate {
-  --error: #b42318; /* errors only, as in the estimate form */
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.ind-gate__intro {
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.ind-gate__failure {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: var(--error);
-}
-.ind-gate__failure svg {
-  flex: none;
-  margin-top: 1px;
-}
-.ind-gate__submit:disabled {
-  cursor: progress;
-  opacity: 0.85;
-}
-/* Spam trap: off screen, never seen or reached by people */
-.ind-gate__trap {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .ind-layout {
@@ -388,7 +229,8 @@
     justify-content: space-between;
   }
 }
-/* Small phones: less padding inside the card, so the list and the button have room */
+/* Small phones: less padding inside the card, so the list and the button have room. The
+   popup's own sizes are in PriceGate.css. */
 @media (max-width: 480px) {
   .ind-card {
     padding: 24px 20px;
@@ -398,21 +240,9 @@
     height: 46px;
     border-radius: 13px;
   }
-  .ind-modal__backdrop {
-    padding: 16px;
-  }
-  .ind-modal {
-    padding: 24px 20px;
-  }
 }
 @media (max-width: 319px) {
   .ind-card {
-    padding: 22px 16px;
-  }
-  .ind-modal__backdrop {
-    padding: 12px;
-  }
-  .ind-modal {
     padding: 22px 16px;
   }
 }

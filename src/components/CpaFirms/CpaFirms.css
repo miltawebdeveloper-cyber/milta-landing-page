@@ -228,6 +228,10 @@
   padding-block: 20px;
   border-block: 1px solid var(--line);
 }
+/* It takes the focus when the price popup closes on the rate, for keyboards and screen readers */
+.cpa-result__price:focus {
+  outline: none;
+}
 .cpa-result__rate {
   display: flex;
   align-items: baseline;

@@ -40,18 +40,27 @@ answer is emailed to the Milta team through **Brevo** (template #11, the same re
 payload as the main website). The sender shows as "<visitor's name> (Landing Page)", and Reply
 goes to the visitor.
 
-**See Your Price Structure** (in "Your Industry. Your Fixed Price.") asks for an email address
-before it shows the price. The popup opens on a short form ("Enter your email to see your
-price structure.", one Email address field and "Show My Price Structure"); the address is
-checked like the estimate form's, then sent with the industry chosen, and only once it has
-been delivered does the popup show the price. If sending fails, the visitor stays on the form
-and sees why. After one email, the price opens straight away for every industry for the rest
-of the visit (until the browser tab is closed). The request goes to the same address, the same
-people and the same template #11 as an enquiry: the sender shows as "Price Structure Request
-(Landing Page)", Reply goes to the visitor, the service line reads "Price structure:
-<industry>" and the message says what was asked for; the name, company and phone lines are
-empty. Its words are `industryPricing.priceForm` in `content.js`; the popup is
-`src/components/IndustryPricing/`.
+**See Your Price Structure** (in "Your Industry. Your Fixed Price." and in For CPA and
+Accounting Firms) asks for an email address before it shows the price. The popup opens on a short form: a "50–60% Cost Savings" tag, the
+heading "Save 50–60% on Accounting Costs. Get the Same Quality of Service.", a line of text,
+"Enter your business email to unlock our transparent pricing.", one Business Email Address
+field with a hint below it, the "Unlock My Pricing" button and a closing note. The address is
+checked like the estimate form's, then sent with what the visitor was looking at (the industry
+chosen, or "CPA and Accounting Firms: <partner plan>"), and only once it has been delivered
+does the popup show the price: the industry and $499, or the partner plan and $12 per hour. If sending fails, the visitor stays on the form
+and sees why. Each section asks once a visit (until the browser tab is closed), on its own: after an email
+in the industry price picker every industry's popup opens straight on its price, and after one
+in For CPA and Accounting Firms the rate shows in the partner plan; an email in one section
+does not open the other's price. The request goes to the same people as an
+enquiry; the sender shows as "Price Structure Request (Landing Page)" and Reply goes to the
+visitor. It has its own Brevo template once `BREVO_PRICE_TEMPLATE_ID` is set (in `.env`, and
+on Vercel in its Environment Variables): the template can show `{{ params.email }}` and
+`{{ params.industry }}`, and its code (with the subject line) is in
+`email-templates/price-structure-request.html`, ready to paste into Brevo. Until then it uses template #11, like an enquiry: the service line
+reads "Price structure: <industry>", the message says what was asked for, and the name,
+company and phone lines are empty. Its words are `priceForm` in `content.js`; the popup is
+`src/components/PriceGate/`, and which sections have been opened is kept in
+`src/lib/priceUnlock.js`.
 
 The site runs on its own small **Node server** (`server/server.js`, Node 18+, nothing to
 install). It serves the built site from `dist/` (compressed, with long caching for the
@@ -73,8 +82,9 @@ Node server is not used there. Once, in Vercel:
 
 1. Project, Settings, **Environment Variables**: add `BREVO_API_KEY` (the live key) and
    `BREVO_CONTACT_TO_EMAILS` (who receives the enquiries, separated by commas), for
-   Production. `BREVO_SENDER_EMAIL`, `BREVO_CONTACT_TEMPLATE_ID` and `BREVO_CONTACT_TO_NAME` are
-   optional (defaults: info@miltafs.com, 11, Team). The key goes only here, never into git.
+   Production. `BREVO_SENDER_EMAIL`, `BREVO_CONTACT_TEMPLATE_ID`, `BREVO_CONTACT_TO_NAME` and
+   `BREVO_PRICE_TEMPLATE_ID` are optional (defaults: info@miltafs.com, 11, Team, and the
+   contact template). The key goes only here, never into git.
 2. **Redeploy** (Deployments, the latest one, Redeploy): new variables apply only to new
    deployments.
 3. Send one test enquiry from the live page and check that it arrives.
@@ -153,9 +163,13 @@ Each section has its own look:
    and its circle ticks) and the Client accounts box (a number, starting at 10, with − and +
    either side; it can also be typed in). At right, on pale green in the same board, the partner
    plan they add up to ("Your partner plan: Payroll preparation for 26 clients"), changing as soon
-   as a choice does, then $12 per hour, the review line and three actions. On tablets and phones
+   as a choice does, then the rate, the review line and two actions. The rate ($12 per hour) shows
+   once the visitor has sent their email: until then a "See Your Price Structure" button opens
+   the same email popup as the industry price picker, and the rate is nowhere on the page (the
+   line under the heading ends without "$12 per hour.", and the FAQ answer about firms leaves
+   the rate out: `locked` on that FAQ item). Once it is open, all three show it. On tablets and phones
    the plan sits right under the choices, and on phones the tiles become rows. "Get My
-   Partner Estimate" and "Try One Client File Free" go to the estimate form with the plan written
+   Partner Estimate" goes to the estimate form with the plan written
    in "Your requirement" (only when the visitor has not written there) and CPA Services chosen;
    "Talk to My Account Manager" calls the US office. Below, two white panels: what we do for firms
    (ticks) and how it works (plain markers, no numbers), one under the other on phones

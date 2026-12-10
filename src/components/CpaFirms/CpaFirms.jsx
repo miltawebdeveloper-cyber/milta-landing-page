@@ -1,16 +1,24 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Layers, Minus, Phone, Plus, ShieldCheck } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
 import Reveal from '../ui/Reveal';
 import BtnArrow from '../ui/BtnArrow';
 import BtnLabel from '../ui/BtnLabel';
+import PriceGate from '../PriceGate/PriceGate';
 import { SERVICE_ICONS } from '../ui/serviceIcons';
 import { scrollToTarget } from '../../lib/lenis';
+import { pricesUnlocked, usePricesUnlocked } from '../../lib/priceUnlock';
 import { closing, cpaFirms, footer } from '../../data/content';
 import './CpaFirms.css';
 
 const EASE = [0.22, 1, 0.36, 1];
+const SWAP_MOTION = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -6 },
+  transition: { duration: 0.25, ease: EASE },
+};
 const NEED_ICONS = { ...SERVICE_ICONS, mix: Layers };
 // "Talk to My Account Manager" calls the US office (the number in the footer).
 const US_OFFICE = footer.offices.find((office) => office.label === 'USA:') ?? footer.offices[0];
@@ -38,9 +46,15 @@ function Question({ text, children }) {
  * 5c. For CPA and Accounting Firms, set like the industry picker. One white board: at left
  * "What do you need help with?" (tiles that tick when chosen) and the Client accounts box
  * (a number, with − and + beside it); at right, on pale green, the partner plan they add up
- * to, the $12 rate and the three actions. The plan changes as soon as a choice does, right
- * beside the choices (below them on phones). Under the board, what we do for firms and how
- * it works, side by side.
+ * to, the rate and the two actions. The plan changes as soon as a choice does, right beside
+ * the choices (below them on phones). Under the board, what we do for firms and how it
+ * works, side by side.
+ *
+ * The rate ($12 per hour) is shown as Your Industry. Your Fixed Price. shows its price: "See
+ * Your Price Structure" opens the price structure popup (PriceGate), which asks for a
+ * business email first. Until one has been sent here, the rate is nowhere on the page; then
+ * it shows in the plan, at the end of the line under the heading and in the FAQ. This section
+ * asks on its own: an email sent for an industry's price does not open it.
  */
 export default function CpaFirms() {
   const { needs, accounts, result, services, steps } = cpaFirms;
@@ -49,6 +63,14 @@ export default function CpaFirms() {
   const [count, setCount] = useState(accounts.start);
   const [countText, setCountText] = useState(String(accounts.start));
   const lastNote = useRef('');
+  const unlocked = usePricesUnlocked('cpa');
+  const [priceOpen, setPriceOpen] = useState(false);
+  const priceRef = useRef(null);
+  const closePrice = useCallback(() => {
+    setPriceOpen(false);
+    // Once the rate shows, the button that opened the popup is gone: the rate takes the focus
+    if (pricesUnlocked('cpa')) priceRef.current?.focus({ preventScroll: true });
+  }, []);
   const need = needs.find((n) => n.key === needKey);
   const plan = result.plan.replace('{Need}', need.label).replace('{Client accounts}', count);
   // "1 clients" reads as a mistake, so one account reads "1 client".
@@ -95,7 +117,8 @@ export default function CpaFirms() {
         <SectionHeading
           eyebrow={cpaFirms.eyebrow}
           title={cpaFirms.title}
-          text={cpaFirms.subheadline}
+          // "$12 per hour." ends the line only once the rate has been opened
+          text={unlocked ? `${cpaFirms.subheadline} ${result.price} ${result.unit}` : cpaFirms.subheadline}
           align="left"
         />
 
@@ -185,11 +208,30 @@ export default function CpaFirms() {
               </AnimatePresence>
             </h3>
 
-            <div className="cpa-result__price">
-              <p className="cpa-result__rate">
-                <strong>{result.price}</strong> <span>{result.unit}</span>
-              </p>
-              <p className="cpa-result__rate-text">{result.priceText}</p>
+            {/* The rate, once the visitor has sent their email; until then the button that
+                asks for it */}
+            <div className="cpa-result__price" ref={priceRef} tabIndex={-1}>
+              <AnimatePresence mode="wait" initial={false}>
+                {unlocked ? (
+                  <motion.div key="rate" {...SWAP_MOTION}>
+                    <p className="cpa-result__rate">
+                      <strong>{result.price}</strong> <span>{result.unit}</span>
+                    </p>
+                    <p className="cpa-result__rate-text">{result.priceText}</p>
+                  </motion.div>
+                ) : (
+                  <motion.div key="ask" {...SWAP_MOTION}>
+                    <button
+                      type="button"
+                      className="btn btn--secondary btn--block"
+                      onClick={() => setPriceOpen(true)}
+                    >
+                      <BtnLabel>{result.priceButton}</BtnLabel>
+                      <BtnArrow />
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <p className="cpa-result__line">
@@ -204,14 +246,6 @@ export default function CpaFirms() {
                 onClick={(e) => openForm(e, result.buttons.estimate)}
               >
                 <BtnLabel>{result.buttons.estimate}</BtnLabel>
-                <BtnArrow />
-              </a>
-              <a
-                href="#estimate"
-                className="btn btn--secondary btn--block"
-                onClick={(e) => openForm(e, result.buttons.trial)}
-              >
-                <BtnLabel>{result.buttons.trial}</BtnLabel>
                 <BtnArrow />
               </a>
               <a href={`tel:${US_OFFICE.tel}`} className="cpa-talk">
@@ -253,6 +287,25 @@ export default function CpaFirms() {
           </Reveal>
         </div>
       </div>
+
+      <AnimatePresence>
+        {priceOpen && (
+          <PriceGate
+            section="cpa"
+            topic={`${result.priceTitle}: ${planText}`}
+            title={result.priceTitle}
+            icon={NEED_ICONS[needKey] ?? Layers}
+            price={{
+              label: result.label,
+              plan: planText,
+              amount: result.price,
+              unit: result.unit,
+              summary: result.priceText,
+            }}
+            onClose={closePrice}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

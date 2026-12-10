@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  Brevo template for "See Your Price Structure" requests (the email the Milta team receives).
+  Paste this into a new Brevo template (HTML / "Paste your code" editor).
+  Subject:  New Price Structure Request — {{ params.industry }}
+  Values the landing page sends: {{ params.email }} and {{ params.industry }}: what the price was
+  asked for, either an industry ("Healthcare") or the firms' partner plan ("CPA and Accounting
+  Firms: Payroll preparation for 25 clients").
+  Then put the template's number in BREVO_PRICE_TEMPLATE_ID (.env, and Vercel's Environment Variables).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Price Structure Request</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f2f6ee">
+    <!-- Preview line shown in the inbox list -->
+    <div style="display: none; max-height: 0; overflow: hidden; opacity: 0">
+      {{ params.email }} asked for a price structure: {{ params.industry }}.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f2f6ee">
+      <tr>
+        <td align="center" style="padding: 32px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 600px; background-color: #ffffff; border-radius: 16px"
+          >
+            <!-- Name -->
+            <tr>
+              <td
+                style="
+                  padding: 28px 32px 0;
+                  font-family: Arial, Helvetica, sans-serif;
+                  font-size: 13px;
+                  font-weight: bold;
+                  letter-spacing: 1.5px;
+                  color: #2c701b;
+                "
+              >
+                MILTA ACCOUNTING SERVICES
+              </td>
+            </tr>
+
+            <!-- Heading and line -->
+            <tr>
+              <td style="padding: 20px 32px 0">
+                <h1
+                  style="
+                    margin: 0;
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 28px;
+                    font-weight: normal;
+                    line-height: 1.2;
+                    color: #15221a;
+                  "
+                >
+                  New price structure request
+                </h1>
+                <p
+                  style="
+                    margin: 12px 0 0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 15px;
+                    line-height: 1.6;
+                    color: #59605a;
+                  "
+                >
+                  A visitor entered their business email on the landing page to unlock the price structure for
+                  <strong style="color: #15221a">{{ params.industry }}</strong>.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Details -->
+            <tr>
+              <td style="padding: 24px 32px">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  style="background-color: #f0f5ea; border: 1px solid #cfe3bf; border-radius: 12px"
+                >
+                  <tr>
+                    <td style="padding: 16px 20px; border-bottom: 1px solid #cfe3bf; font-family: Arial, Helvetica, sans-serif">
+                      <div style="font-size: 11px; font-weight: bold; letter-spacing: 1.2px; color: #2c701b">BUSINESS EMAIL</div>
+                      <div style="margin-top: 4px; font-size: 16px; color: #15221a">
+                        <a href="mailto:{{ params.email }}" style="color: #15221a; text-decoration: underline">{{ params.email }}</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 16px 20px; font-family: Arial, Helvetica, sans-serif">
+                      <div style="font-size: 11px; font-weight: bold; letter-spacing: 1.2px; color: #2c701b">REQUESTED FOR</div>
+                      <div style="margin-top: 4px; font-size: 16px; color: #15221a">{{ params.industry }}</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Reply button -->
+            <tr>
+              <td style="padding: 0 32px 32px">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="background-color: #2c701b; border-radius: 999px">
+                      <a
+                        href="mailto:{{ params.email }}?subject=Your%20Milta%20price%20structure"
+                        style="
+                          display: inline-block;
+                          padding: 14px 28px;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 15px;
+                          font-weight: bold;
+                          color: #ffffff;
+                          text-decoration: none;
+                        "
+                      >
+                        Reply to the visitor
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td
+                style="
+                  padding: 20px 32px 28px;
+                  border-top: 1px solid #e4eedb;
+                  font-family: Arial, Helvetica, sans-serif;
+                  font-size: 12px;
+                  line-height: 1.6;
+                  color: #858c84;
+                "
+              >
+                Sent from the Milta landing page ("See Your Price Structure"). The visitor was shown the price they asked
+                for: an industry's fixed price, or the partner rate for CPA and accounting firms. Replying to this email
+                goes straight to them.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
